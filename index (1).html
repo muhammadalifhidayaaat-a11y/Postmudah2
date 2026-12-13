@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0"/>
+<meta name="theme-color" content="#6c63ff"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="PostMudah Studio"/>
+<meta name="description" content="PostMudah AI Creative Studio — Dari Foto Biasa Jadi Konten Jualan Luar Biasa."/>
+<title>PostMudah AI Creative Studio · Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* =========================================================
+   POSTMUDAH AI CREATIVE STUDIO — single-file frontend
+   Struktur: TOKENS → BASE → LAYOUT → KOMPONEN → PANEL → A11Y → RESPONSIVE
+   ========================================================= */
+:root{
+  --bg:#f5f5fb;--surface:#ffffff;--surface2:#f8f8fd;--border:#e7e7f3;--border2:#d5d5ea;
+  --text:#14142b;--text2:#53536f;--text3:#8e8eaa;
+  --accent:#6c63ff;--accent2:#4f46e5;--accent-soft:#efedff;--ring:rgba(108,99,255,.28);
+  --pink:#ec4899;--green:#15803d;--green-soft:#dcfce7;--amber:#b45309;--amber-soft:#fef3c7;--red:#dc2626;--red-soft:#fee2e2;
+  --gpt:#0f8f6f;--gemini:#3b78e7;--flow:#1a73e8;
+  --grad:linear-gradient(135deg,#6c63ff 0%,#8b5cf6 55%,#ec4899 100%);
+  --radius:18px;--radius-sm:12px;--radius-xs:8px;
+  --shadow:0 1px 2px rgba(20,20,43,.04),0 8px 28px rgba(108,99,255,.08);
+  --shadow-lg:0 20px 60px rgba(20,20,43,.18);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --focus:#4f46e5;
+}
+html{font-size:16px;scroll-behavior:smooth;}
+html.font-large{font-size:18.5px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;font-family:var(--font);background:var(--bg);color:var(--text);font-size:.95rem;line-height:1.5;-webkit-font-smoothing:antialiased;}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+button{cursor:pointer;}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+[hidden]{display:none!important;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* SKIP LINK */
+.skip-link{position:absolute;top:-60px;left:0;background:var(--accent);color:#fff;padding:.65rem 1.1rem;border-radius:0 0 10px 0;font-weight:700;z-index:9999;text-decoration:none;transition:top .2s;}
+.skip-link:focus{top:0;}
+
+/* ===== ACCESSIBILITY BAR ===== */
+.a11y-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:.5rem 1rem;display:flex;align-items:center;gap:.45rem;position:sticky;top:0;z-index:120;overflow-x:auto;scrollbar-width:none;}
+.a11y-bar::-webkit-scrollbar{display:none;}
+.a11y-title{font-size:.72rem;font-weight:700;color:var(--text3);margin-right:.2rem;white-space:nowrap;}
+.a11y-btn{display:inline-flex;align-items:center;gap:.3rem;padding:.42rem .8rem;min-height:38px;border-radius:99px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text2);font-size:.75rem;font-weight:700;white-space:nowrap;flex-shrink:0;transition:all .15s;}
+.a11y-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.a11y-btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);}
+.a11y-spacer{flex:1;}
+.a11y-btn.guide{background:var(--text);color:#fff;border-color:var(--text);}
+
+/* ===== HEADER ===== */
+.app-header{max-width:1120px;margin:0 auto;padding:1.4rem 1.25rem .6rem;display:flex;align-items:center;gap:1rem;}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;box-shadow:0 8px 24px rgba(108,99,255,.35);flex-shrink:0;}
+.brand-name{font-size:1.28rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;}
+.brand-name span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.brand-tag{font-size:.86rem;color:var(--text2);margin-top:.15rem;}
+.flow-strip{max-width:1120px;margin:0 auto;padding:.2rem 1.25rem .9rem;display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;}
+.flow-strip::-webkit-scrollbar{display:none;}
+.flow-pill{flex-shrink:0;font-size:.7rem;font-weight:700;color:var(--text2);background:var(--surface);border:1px solid var(--border);padding:.3rem .65rem;border-radius:99px;white-space:nowrap;}
+.flow-arrow{flex-shrink:0;color:var(--text3);font-size:.7rem;align-self:center;}
+
+/* ===== NAV TABS ===== */
+.tabs{max-width:1120px;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
+.tabs-wrap{background:linear-gradient(var(--bg) 70%,transparent);padding:.4rem 0 .7rem;position:sticky;top:var(--bar-h,54px);z-index:110;}
+.tab{display:flex;align-items:center;gap:.65rem;padding:.7rem .85rem;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--surface);text-align:left;transition:all .15s;min-height:58px;}
+.tab:hover{border-color:var(--accent);}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--ring);}
+.tab-ico{width:36px;height:36px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;}
+.tab[aria-selected="true"] .tab-ico{background:var(--accent);}
+.tab-label{font-size:.85rem;font-weight:800;line-height:1.2;display:block;}
+.tab-sub{font-size:.68rem;color:var(--text3);font-weight:600;display:block;}
+
+/* ===== MAIN LAYOUT ===== */
+.wrap{max-width:1120px;margin:0 auto;padding:.4rem 1.25rem 3rem;}
+.panel-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin:.4rem 0 1rem;}
+.panel-title{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;}
+.panel-desc{font-size:.88rem;color:var(--text2);margin-top:.2rem;max-width:620px;}
+.badge-honest{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:var(--green);background:var(--green-soft);padding:.3rem .65rem;border-radius:99px;white-space:nowrap;}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:1.1rem;align-items:start;}
+.col-sticky{position:sticky;top:calc(var(--bar-h,54px) + 92px);}
+
+/* ===== CARD ===== */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem;margin-bottom:1rem;box-shadow:var(--shadow);}
+.step-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;}
+.step-badge{background:var(--accent);color:#fff;font-size:.78rem;font-weight:800;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-label{font-size:1rem;font-weight:800;flex:1;}
+.step-opt{font-size:.68rem;font-weight:700;color:var(--text3);background:var(--surface2);border:1px solid var(--border);padding:.15rem .5rem;border-radius:99px;}
+
+/* ===== OPTION GRIDS ===== */
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.55rem;}
+.opt-grid.cols-2{grid-template-columns:1fr 1fr;}
+.opt{background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:.75rem .7rem;text-align:left;transition:all .15s;min-height:76px;display:flex;flex-direction:column;gap:.15rem;position:relative;}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft);}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--ring);}
+.opt[aria-pressed="true"]::after{content:'✓';position:absolute;top:.45rem;right:.55rem;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.opt-ico{font-size:1.35rem;line-height:1;}
+.opt-label{font-size:.82rem;font-weight:800;line-height:1.25;}
+.opt-desc{font-size:.7rem;color:var(--text3);line-height:1.35;}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;}
+.chip{padding:.5rem .85rem;min-height:40px;border-radius:99px;border:1.5px solid var(--border);background:var(--surface2);font-size:.8rem;font-weight:700;color:var(--text2);transition:all .15s;}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.45rem;}
+.check{display:flex;align-items:center;gap:.55rem;padding:.6rem .75rem;border:1.5px solid var(--border);border-radius:var(--radius-xs);background:var(--surface2);font-size:.8rem;font-weight:600;cursor:pointer;min-height:44px;}
+.check:hover{border-color:var(--accent);}
+.check input{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;}
+.subopts{margin-top:.9rem;padding:.9rem;border-radius:var(--radius-sm);background:var(--surface2);border:1px dashed var(--border2);}
+.subopts-title{font-size:.78rem;font-weight:800;color:var(--text2);margin-bottom:.55rem;}
+
+/* ===== FORM ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+.field{display:flex;flex-direction:column;gap:.35rem;min-width:0;}
+.field.full{grid-column:1/-1;}
+.label-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.label{font-size:.82rem;font-weight:800;}
+.label small{font-weight:600;color:var(--text3);}
+.hint{font-size:.72rem;color:var(--text3);line-height:1.4;}
+.input,.select,.textarea{width:100%;padding:.75rem .85rem;border:1.5px solid var(--border2);border-radius:var(--radius-xs);background:var(--surface);font-size:.9rem;outline:none;transition:border-color .15s,box-shadow .15s;min-height:46px;}
+.textarea{resize:vertical;min-height:72px;line-height:1.5;}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring);}
+.select{appearance:none;cursor:pointer;padding-right:2.3rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b8a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;}
+.btn-mini{display:inline-flex;align-items:center;gap:.25rem;padding:.3rem .65rem;min-height:32px;border-radius:99px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent2);font-size:.7rem;font-weight:800;white-space:nowrap;}
+.btn-mini:hover{background:var(--accent);color:#fff;}
+.color-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.color-input{width:46px;height:46px;border:1.5px solid var(--border2);border-radius:var(--radius-xs);padding:3px;background:var(--surface);cursor:pointer;}
+.swatch{width:34px;height:34px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--border2);cursor:pointer;}
+.swatch:hover{transform:scale(1.08);}
+
+/* ===== UPLOADER ===== */
+.dropzone{border:2px dashed var(--border2);border-radius:var(--radius);background:var(--surface2);padding:1.6rem 1rem;text-align:center;transition:all .15s;cursor:pointer;}
+.dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--accent-soft);}
+.dropzone.drag{box-shadow:0 0 0 4px var(--ring);}
+.dz-ico{width:56px;height:56px;margin:0 auto .6rem;border-radius:16px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+.dz-title{font-weight:800;font-size:.95rem;}
+.dz-or{font-size:.75rem;color:var(--text3);margin:.35rem 0;}
+.dz-note{font-size:.7rem;color:var(--text3);margin-top:.6rem;}
+.btn-pick{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.1rem;min-height:46px;border-radius:var(--radius-xs);border:none;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;}
+.btn-pick:hover{background:var(--accent2);}
+.up-error{margin-top:.6rem;padding:.65rem .8rem;border-radius:var(--radius-xs);background:var(--red-soft);color:var(--red);font-size:.8rem;font-weight:700;}
+.up-preview{display:grid;grid-template-columns:140px 1fr;gap:.9rem;align-items:start;}
+.up-img-wrap{width:140px;height:140px;border-radius:var(--radius-sm);overflow:hidden;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;border:1px solid var(--border);}
+.up-img-wrap img{width:100%;height:100%;object-fit:contain;display:block;}
+.up-name{font-weight:800;font-size:.85rem;word-break:break-all;}
+.up-meta{font-size:.74rem;color:var(--text3);margin:.15rem 0 .6rem;}
+.up-actions{display:flex;gap:.4rem;flex-wrap:wrap;}
+.btn-ghost{display:inline-flex;align-items:center;gap:.3rem;padding:.5rem .8rem;min-height:40px;border-radius:var(--radius-xs);border:1.5px solid var(--border2);background:var(--surface);font-size:.78rem;font-weight:700;color:var(--text2);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+.btn-ghost.danger:hover{border-color:var(--red);color:var(--red);}
+.analysis{margin-top:.9rem;padding:.85rem;border-radius:var(--radius-sm);background:var(--surface2);border:1px solid var(--border);}
+.analysis-title{font-size:.75rem;font-weight:800;color:var(--text2);margin-bottom:.5rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
+.analysis-title small{font-weight:600;color:var(--text3);}
+.a-chips{display:flex;flex-wrap:wrap;gap:.35rem;}
+.a-chip{font-size:.72rem;font-weight:700;padding:.28rem .6rem;border-radius:99px;background:var(--surface);border:1px solid var(--border);}
+.a-chip.warn{background:var(--amber-soft);border-color:#fcd34d;color:var(--amber);}
+.a-chip.ok{background:var(--green-soft);border-color:#86efac;color:var(--green);}
+.a-swatches{display:flex;gap:.35rem;margin-top:.55rem;align-items:center;flex-wrap:wrap;font-size:.72rem;color:var(--text3);font-weight:600;}
+.a-sw{width:22px;height:22px;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
+
+/* ===== PROMPT BOX ===== */
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap;}
+.prompt-head .label{font-size:.85rem;}
+.prompt-tools{display:flex;gap:.35rem;flex-wrap:wrap;}
+.prompt-box{width:100%;min-height:260px;max-height:460px;padding:.85rem .95rem;border:1.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);font-size:.8rem;line-height:1.6;resize:vertical;outline:none;color:var(--text);font-family:var(--font);}
+.prompt-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring);background:var(--surface);}
+.prompt-meta{display:flex;justify-content:space-between;gap:.5rem;font-size:.7rem;color:var(--text3);margin-top:.35rem;flex-wrap:wrap;}
+.dirty-note{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .75rem;margin-bottom:.5rem;border-radius:var(--radius-xs);background:var(--amber-soft);color:var(--amber);font-size:.76rem;font-weight:700;flex-wrap:wrap;}
+.dirty-note button{border:none;background:var(--amber);color:#fff;font-weight:800;font-size:.72rem;padding:.35rem .7rem;border-radius:99px;min-height:32px;}
+
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.8rem;}
+.btn{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.85rem 1rem;min-height:52px;border:none;border-radius:var(--radius-sm);font-size:.9rem;font-weight:800;transition:transform .12s,box-shadow .12s,background .12s;text-align:center;line-height:1.2;}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,20,43,.14);}
+.btn:active{transform:scale(.98);}
+.btn.full{grid-column:1/-1;}
+.btn-gpt{background:var(--gpt);color:#fff;}
+.btn-gemini{background:var(--gemini);color:#fff;}
+.btn-copy{background:var(--accent);color:#fff;}
+.btn-flow{background:var(--flow);color:#fff;}
+.btn-hero{background:var(--grad);color:#fff;font-size:1rem;min-height:60px;letter-spacing:.01em;box-shadow:0 8px 24px rgba(108,99,255,.3);}
+.btn-outline{background:var(--surface);color:var(--text);border:1.5px solid var(--border2);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.btn small{display:block;font-size:.66rem;font-weight:600;opacity:.9;}
+.honest-note{margin-top:.7rem;padding:.65rem .8rem;border-radius:var(--radius-xs);background:var(--surface2);border:1px solid var(--border);font-size:.74rem;color:var(--text2);line-height:1.5;}
+.honest-note strong{color:var(--text);}
+
+/* ===== QUICK ===== */
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem;}
+.quick-btn{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:.75rem;text-align:left;transition:all .15s;min-height:80px;}
+.quick-btn:hover{border-color:var(--accent);background:var(--accent-soft);}
+.quick-ico{font-size:1.2rem;}
+.quick-label{font-size:.78rem;font-weight:800;margin-top:.2rem;line-height:1.3;}
+.quick-plat{font-size:.68rem;color:var(--accent2);font-weight:700;margin-top:.15rem;}
+
+/* ===== VIDEO OUTPUT ===== */
+.concept-box{padding:.9rem;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--accent-soft),#fdf2f8);border:1px solid var(--border);font-size:.82rem;line-height:1.6;}
+.concept-box h3{font-size:.85rem;font-weight:800;margin-bottom:.3rem;}
+.meta-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem;}
+.meta-pill{font-size:.68rem;font-weight:800;padding:.22rem .55rem;border-radius:99px;background:var(--surface);border:1px solid var(--border);}
+.scene{border:1px solid var(--border);border-radius:var(--radius-sm);margin-top:.7rem;overflow:hidden;background:var(--surface);}
+.scene-head{display:flex;align-items:center;gap:.6rem;padding:.65rem .8rem;background:var(--surface2);border-bottom:1px solid var(--border);}
+.scene-num{width:30px;height:30px;border-radius:9px;background:var(--text);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.scene-title{font-weight:800;font-size:.85rem;flex:1;line-height:1.25;}
+.scene-time{font-size:.68rem;font-weight:800;color:var(--accent2);background:var(--accent-soft);padding:.2rem .5rem;border-radius:99px;white-space:nowrap;}
+.scene-body{padding:.75rem .8rem;display:grid;grid-template-columns:1fr 1fr;gap:.45rem .8rem;}
+.sb-item{font-size:.74rem;line-height:1.45;}
+.sb-item b{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text3);margin-bottom:.05rem;}
+.sb-item.full{grid-column:1/-1;}
+.scene-prompt{margin:0 .8rem .8rem;padding:.65rem .75rem;border-radius:var(--radius-xs);background:#14142b;color:#e9e9ff;font-size:.72rem;line-height:1.55;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:180px;overflow:auto;}
+.scene-actions{display:flex;gap:.4rem;padding:0 .8rem .8rem;flex-wrap:wrap;}
+.out-section{margin-top:.9rem;}
+.out-section h3{font-size:.85rem;font-weight:800;margin-bottom:.4rem;}
+.out-list{font-size:.78rem;line-height:1.6;padding-left:1.1rem;color:var(--text2);}
+.warn-box{padding:.6rem .75rem;border-radius:var(--radius-xs);background:var(--amber-soft);color:var(--amber);font-size:.76rem;font-weight:700;margin-top:.6rem;}
+details.more{margin-top:.8rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);}
+details.more summary{padding:.7rem .85rem;font-size:.8rem;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;}
+details.more summary::after{content:'▾';}
+details.more[open] summary::after{content:'▴';}
+details.more > div{padding:0 .85rem .85rem;}
+
+/* ===== LIBRARY ===== */
+.lib-toolbar{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1rem;}
+.search{position:relative;}
+.search .input{padding-left:2.4rem;}
+.search::before{content:'🔎';position:absolute;left:.8rem;top:50%;transform:translateY(-50%);font-size:.9rem;}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem;}
+.lib-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:var(--shadow);}
+.lib-top{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start;}
+.lib-cat{font-size:.66rem;font-weight:800;color:var(--accent2);background:var(--accent-soft);padding:.2rem .5rem;border-radius:99px;}
+.lib-target{font-size:.66rem;font-weight:800;color:var(--text2);background:var(--surface2);border:1px solid var(--border);padding:.2rem .5rem;border-radius:99px;white-space:nowrap;}
+.lib-title{font-size:.95rem;font-weight:800;line-height:1.3;}
+.lib-snippet{font-size:.76rem;color:var(--text2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.lib-ph{display:flex;flex-wrap:wrap;gap:.25rem;}
+.lib-ph span{font-size:.64rem;font-weight:700;padding:.15rem .45rem;border-radius:6px;background:var(--amber-soft);color:var(--amber);}
+.lib-ph span.filled{background:var(--green-soft);color:var(--green);}
+.lib-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.35rem;margin-top:auto;padding-top:.3rem;}
+.lib-actions button{min-height:42px;border-radius:var(--radius-xs);font-size:.74rem;font-weight:800;border:1.5px solid var(--border2);background:var(--surface);}
+.lib-actions .use{background:var(--accent);color:#fff;border-color:var(--accent);}
+.lib-actions button:hover{border-color:var(--accent);}
+.lib-empty{text-align:center;padding:2rem;color:var(--text3);font-weight:700;}
+.lib-count{font-size:.75rem;color:var(--text3);font-weight:700;}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(20,20,43,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.modal-overlay.open{opacity:1;pointer-events:auto;}
+.modal{background:var(--surface);border-radius:22px;width:100%;max-width:640px;max-height:90vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);transform:translateY(16px);transition:transform .2s;}
+.modal-overlay.open .modal{transform:none;}
+.modal-head{display:flex;align-items:center;gap:.6rem;padding:1rem 1.15rem;border-bottom:1px solid var(--border);}
+.modal-head h2{font-size:1.05rem;font-weight:800;flex:1;line-height:1.3;}
+.modal-close{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);font-size:1.1rem;flex-shrink:0;}
+.modal-body{padding:1.05rem 1.15rem;overflow-y:auto;}
+.modal-foot{padding:.85rem 1.15rem;border-top:1px solid var(--border);display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;}
+.modal-foot .btn{min-height:46px;font-size:.84rem;flex:1 1 160px;}
+.g-step{display:flex;gap:.75rem;margin-bottom:.95rem;align-items:flex-start;}
+.g-num{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.g-num.ok{background:var(--green);}
+.g-title{font-size:.88rem;font-weight:800;margin-bottom:.15rem;}
+.g-desc{font-size:.8rem;color:var(--text2);line-height:1.55;}
+.g-desc strong{color:var(--text);}
+.g-tip{padding:.75rem .85rem;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--accent2);font-size:.78rem;line-height:1.55;margin-top:.6rem;}
+.g-tip.green{background:var(--green-soft);color:var(--green);}
+.g-tabs{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem;}
+.inline-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem;}
+.ph-fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.9rem;}
+.lib-result{white-space:pre-wrap;font-size:.76rem;line-height:1.55;padding:.75rem;border-radius:var(--radius-xs);background:var(--surface2);border:1px solid var(--border);max-height:220px;overflow:auto;}
+.dev-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;background:#14142b;color:#e9e9ff;padding:.7rem;border-radius:var(--radius-xs);white-space:pre-wrap;line-height:1.5;margin-top:.4rem;}
+
+/* ===== TOAST & SPEAKING ===== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#14142b;color:#fff;padding:.75rem 1.2rem;border-radius:16px;font-size:.84rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:700;max-width:min(92vw,560px);text-align:center;line-height:1.4;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
+
+.footer{text-align:center;font-size:.74rem;color:var(--text3);padding:1.2rem 1rem 1rem;}
+
+/* ===== HIGH CONTRAST ===== */
+body.high-contrast{
+  --bg:#000;--surface:#0d0d0d;--surface2:#1a1a1a;--border:#ffffff;--border2:#ffffff;
+  --text:#fff;--text2:#f0f0f0;--text3:#d0d0d0;
+  --accent:#4b42f5;--accent2:#c9c6ff;--accent-soft:#1f1b4d;--ring:rgba(255,212,0,.6);
+  --green:#7dff9b;--green-soft:#0b2e15;--amber:#ffd400;--amber-soft:#2e2600;--red:#ff6b6b;--red-soft:#3a0d0d;
+  --focus:#ffd400;--gpt:#087a5e;--gemini:#2459c9;--flow:#1559c0;
+}
+body.high-contrast .tabs-wrap{background:#000;}
+body.high-contrast .brand-name span{color:#fff;background:none;}
+body.high-contrast .concept-box{background:var(--surface2);}
+body.high-contrast .scene-prompt{background:#000;border:1px solid #fff;}
+body.high-contrast .scene-num{background:#fff;color:#000;}
+body.high-contrast .a11y-btn.guide{background:#fff;color:#000;}
+body.high-contrast .chip[aria-pressed="true"],body.high-contrast .a11y-btn[aria-pressed="true"]{background:#ffd400;color:#000;border-color:#ffd400;}
+body.high-contrast .opt[aria-pressed="true"]{border-color:#ffd400;}
+
+/* ===== RESPONSIVE (mobile-first tweaks) ===== */
+@media (max-width:960px){
+  .studio-grid{grid-template-columns:1fr;}
+  .col-sticky{position:static;}
+}
+@media (max-width:720px){
+  body{padding-bottom:78px;}
+  .a11y-title{display:none;}
+  .app-header{padding:1rem 1rem .4rem;}
+  .logo{width:44px;height:44px;border-radius:13px;font-size:.92rem;}
+  .brand-name{font-size:1.05rem;}
+  .brand-tag{font-size:.76rem;}
+  .flow-strip{padding:.2rem 1rem .6rem;}
+  .wrap{padding:.2rem .85rem 2rem;}
+  /* bottom nav */
+  .tabs-wrap{position:fixed;bottom:0;left:0;right:0;top:auto;background:var(--surface);border-top:1px solid var(--border);padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(20,20,43,.08);z-index:300;}
+  .tabs{padding:0;gap:.25rem;position:static;}
+  .tab{flex-direction:column;gap:.15rem;padding:.35rem .2rem;min-height:58px;border:none;background:transparent;text-align:center;box-shadow:none!important;}
+  .tab[aria-selected="true"]{background:var(--accent-soft);}
+  .tab-ico{width:30px;height:30px;font-size:1.05rem;}
+  .tab-label{font-size:.68rem;}
+  .tab-sub{display:none;}
+  .panel-intro{flex-direction:column;gap:.5rem;}
+  .panel-title{font-size:1.15rem;}
+  .card{padding:1rem .9rem;border-radius:16px;}
+  .form-grid{grid-template-columns:1fr;}
+  .opt-grid{grid-template-columns:1fr 1fr;}
+  .input,.select,.textarea{font-size:16px;} /* cegah auto-zoom iOS */
+  .prompt-box{font-size:14px;min-height:220px;}
+  .action-row{grid-template-columns:1fr;}
+  .up-preview{grid-template-columns:96px 1fr;}
+  .up-img-wrap{width:96px;height:96px;}
+  .scene-body{grid-template-columns:1fr;}
+  .lib-grid{grid-template-columns:1fr;}
+  .ph-fields{grid-template-columns:1fr;}
+  .toast{bottom:88px;}
+  .modal-overlay{align-items:flex-end;padding:0;}
+  .modal{border-radius:22px 22px 0 0;max-height:92vh;}
+  .quick-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:380px){
+  .opt-grid,.quick-grid{grid-template-columns:1fr 1fr;gap:.4rem;}
+  .opt{padding:.6rem .55rem;}
+  .opt-label{font-size:.76rem;}
+}
+</style>
+</head>
+<body>
+
+<a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+<!-- ===== ACCESSIBILITY BAR (fitur lama dipertahankan) ===== -->
+<div class="a11y-bar" role="toolbar" aria-label="Pengaturan aksesibilitas">
+  <span class="a11y-title" aria-hidden="true">♿ Akses:</span>
+  <button class="a11y-btn" id="btn-font" type="button" aria-pressed="false" aria-label="Perbesar ukuran teks">🔡 Teks Besar</button>
+  <button class="a11y-btn" id="btn-contrast" type="button" aria-pressed="false" aria-label="Aktifkan mode kontras tinggi">🌓 Kontras Tinggi</button>
+  <span class="a11y-spacer"></span>
+  <button class="a11y-btn guide" id="btn-guide" type="button" aria-haspopup="dialog" aria-label="Buka panduan cara pakai">📖 Panduan</button>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="app-header">
+  <div class="logo" aria-hidden="true">PM</div>
+  <div>
+    <h1 class="brand-name">PostMudah <span>AI Creative Studio</span></h1>
+    <p class="brand-tag">Dari Foto Biasa Jadi Konten Jualan Luar Biasa.</p>
+  </div>
+</header>
+<div class="flow-strip" aria-label="Alur penggunaan">
+  <span class="flow-pill">① Pilih kebutuhan</span><span class="flow-arrow" aria-hidden="true">→</span>
+  <span class="flow-pill">② Upload foto</span><span class="flow-arrow" aria-hidden="true">→</span>
+  <span class="flow-pill">③ Isi info produk</span><span class="flow-arrow" aria-hidden="true">→</span>
+  <span class="flow-pill">④ Pilih gaya</span><span class="flow-arrow" aria-hidden="true">→</span>
+  <span class="flow-pill">⑤ Prompt jadi otomatis</span><span class="flow-arrow" aria-hidden="true">→</span>
+  <span class="flow-pill">⑥ Kirim ke ChatGPT · Gemini · Dreamina · Flow</span>
+</div>
+
+<!-- ===== NAV ===== -->
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist" aria-label="Menu utama">
+    <button class="tab" role="tab" id="tab-konten" aria-controls="panel-konten" aria-selected="true" data-tab="konten" type="button">
+      <span class="tab-ico" aria-hidden="true">✍️</span><span><span class="tab-label">Konten</span><span class="tab-sub">Ide, caption, poster</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-foto" aria-controls="panel-foto" aria-selected="false" tabindex="-1" data-tab="foto" type="button">
+      <span class="tab-ico" aria-hidden="true">📸</span><span><span class="tab-label">Foto</span><span class="tab-sub">Foto produk · Dreamina</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1" data-tab="video" type="button">
+      <span class="tab-ico" aria-hidden="true">🎬</span><span><span class="tab-label">Video</span><span class="tab-sub">Video · Google Flow</span></span>
+    </button>
+  </nav>
+</div>
+
+<main class="wrap" id="konten-utama">
+
+<!-- =====================================================
+     A. AI CONTENT ASSISTANT
+     ===================================================== -->
+<section class="panel" id="panel-konten" role="tabpanel" aria-labelledby="tab-konten">
+  <div class="panel-intro">
+    <div>
+      <h2 class="panel-title">✍️ AI Content Assistant</h2>
+      <p class="panel-desc">Ide konten, caption jualan, copy iklan, sampai kalender sebulan. Isi info bisnis, prompt jadi otomatis.</p>
+    </div>
+    <span class="badge-honest">✅ Prompt disusun di HP/laptop kamu</span>
+  </div>
+
+  <div class="studio-grid">
+    <div>
+      <div class="card">
+        <div class="step-row"><span class="step-badge">1</span><h3 class="step-label">Kamu butuh bantuan apa?</h3></div>
+        <div class="opt-grid" id="grid-fitur" data-bind="konten.fitur" role="group" aria-label="Pilih jenis bantuan konten"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-row"><span class="step-badge">2</span><h3 class="step-label">Isi info bisnis kamu</h3><span class="step-opt">Boleh singkat</span></div>
+        <div class="form-grid">
+          <div class="field">
+            <div class="label-row"><label class="label" for="k-bisnis">Nama bisnis</label></div>
+            <input class="input" id="k-bisnis" data-bind="konten.bisnis" placeholder="Contoh: Dapur Bu Sari" autocomplete="organization"/>
+          </div>
+          <div class="field">
+            <div class="label-row"><label class="label" for="k-produk">Jenis produk / jasa</label></div>
+            <input class="input" id="k-produk" data-bind="konten.produk" placeholder="Contoh: kue kering homemade"/>
+          </div>
+          <div class="field full">
+            <div class="label-row"><label class="label" for="k-target">Target konsumen</label></div>
+            <input class="input" id="k-target" data-bind="konten.target" placeholder="Contoh: ibu rumah tangga 25–40 tahun di Bandung"/>
+          </div>
+          <div class="field">
+            <label class="label" for="k-platform">Platform</label>
+            <select class="select" id="k-platform" data-bind="konten.platform"></select>
+          </div>
+          <div class="field">
+            <label class="label" for="k-tujuan">Tujuan konten</label>
+            <select class="select" id="k-tujuan" data-bind="konten.tujuan"></select>
+          </div>
+          <div class="field full">
+            <span class="label" id="lbl-gaya">Gaya bahasa</span>
+            <div class="chips" id="chips-gaya" data-bind="konten.gaya" role="group" aria-labelledby="lbl-gaya"></div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:.7rem">💬 Kolom kosong tidak apa-apa. AI akan memakai asumsi umum dan menyebutkannya.</p>
+      </div>
+
+      <div class="card">
+        <div class="step-row"><span class="step-badge">⚡</span><h3 class="step-label">Langsung Gas, tanpa isi dulu</h3></div>
+        <p class="hint" style="margin-bottom:.7rem">Klik satu, prompt langsung jadi. Cocok buat coba-coba.</p>
+        <div class="quick-grid" id="quick-grid" role="group" aria-label="Pilihan prompt cepat"></div>
+      </div>
+    </div>
+
+    <div class="col-sticky">
+      <div class="card" id="card-prompt-konten">
+        <div class="step-row"><span class="step-badge">3</span><h3 class="step-label">Prompt siap, tinggal kirim ke AI</h3></div>
+        <div class="dirty-note" id="dirty-konten" hidden><span>✏️ Prompt sudah kamu edit. Input baru belum dipakai.</span><button type="button" data-rebuild="konten">Susun Ulang</button></div>
+        <div class="prompt-head">
+          <label class="label" for="prompt-konten">Preview prompt <small>(bisa diedit)</small></label>
+          
+        </div>
+        <textarea class="prompt-box" id="prompt-konten" spellcheck="false" aria-describedby="meta-konten"></textarea>
+        <div class="prompt-meta" id="meta-konten"><span data-count="prompt-konten"></span><span>Edit langsung kalau mau menambah detail.</span></div>
+        <div class="action-row">
+          <button class="btn btn-gpt" type="button" data-send="chatgpt" data-src="prompt-konten">🤖 Buka di ChatGPT</button>
+          <button class="btn btn-gemini" type="button" data-send="gemini" data-src="prompt-konten">✨ Buka di Gemini</button>
+          <button class="btn btn-copy full" type="button" data-copy="prompt-konten">📋 Salin Prompt <small>pakai di AI lain</small></button>
+        </div>
+        <div class="honest-note"><strong>Cara kerjanya:</strong> ChatGPT biasanya langsung terisi prompt. Gemini belum mendukung isi otomatis, jadi prompt <strong>disalin</strong> dulu. Kamu tinggal <strong>tempel (paste)</strong> lalu kirim.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="card-visual" style="margin-top:.2rem">
+    <div class="step-row"><span class="step-badge">4</span><h3 class="step-label">🎨 Buat visual / poster</h3></div>
+    <p class="hint" style="margin-bottom:.8rem">Memakai info bisnis di atas. Hasilnya prompt untuk membuat gambar postingan langsung di ChatGPT atau Gemini.</p>
+    <div class="studio-grid">
+      <div>
+        <div class="field" style="margin-bottom:.8rem"><span class="label" id="lbl-vjenis">Jenis visual</span><div class="opt-grid" id="grid-vjenis" data-bind="visual.jenis" role="group" aria-labelledby="lbl-vjenis"></div></div>
+        <div class="form-grid">
+          <div class="field"><label class="label" for="vi-judul">Teks judul di gambar</label><input class="input" id="vi-judul" data-bind="visual.judul" placeholder="Contoh: PROMO 12.12 DISKON 30%"/></div>
+          <div class="field"><label class="label" for="vi-sub">Sub-teks / CTA</label><input class="input" id="vi-sub" data-bind="visual.sub" placeholder="Contoh: Order via WhatsApp 0812xxxx"/></div>
+          <div class="field full"><span class="label" id="lbl-vgaya">Gaya visual</span><div class="chips" id="chips-vgaya" data-bind="visual.gaya" role="group" aria-labelledby="lbl-vgaya"></div></div>
+          <div class="field full"><span class="label" id="lbl-vrasio2">Rasio</span><div class="chips" id="chips-vrasio2" data-bind="visual.rasio" role="group" aria-labelledby="lbl-vrasio2"></div></div>
+        </div>
+        <p class="hint" style="margin-top:.6rem">Kolom teks kosong = AI yang membuatkan teksnya.</p>
+      </div>
+      <div>
+        <div class="dirty-note" id="dirty-visual" hidden><span>✏️ Prompt sudah kamu edit.</span><button type="button" data-rebuild="visual">Susun Ulang</button></div>
+        <div class="prompt-head"><label class="label" for="prompt-visual">Prompt gambar <small>(bisa diedit)</small></label></div>
+        <textarea class="prompt-box" id="prompt-visual" spellcheck="false" style="min-height:220px"></textarea>
+        <div class="prompt-meta"><span data-count="prompt-visual"></span></div>
+        <div class="action-row">
+          <button class="btn btn-gpt" type="button" id="btn-visual-gpt">🖼️ ChatGPT Image</button>
+          <button class="btn btn-gemini" type="button" id="btn-visual-gemini">🍌 Gemini Nano Banana</button>
+          <button class="btn btn-copy full" type="button" data-copy="prompt-visual">📋 Salin Prompt Gambar</button>
+        </div>
+        <div class="honest-note"><strong>Tips:</strong> punya logo atau foto produk? Lampirkan di ChatGPT/Gemini bersama prompt supaya poster memakai produk aslimu.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     B. AI IMAGE STUDIO
+     ===================================================== -->
+<section class="panel" id="panel-foto" role="tabpanel" aria-labelledby="tab-foto" hidden>
+  <div class="panel-intro">
+    <div>
+      <h2 class="panel-title">📸 AI Image Studio</h2>
+      <p class="panel-desc">Upload foto produk, pilih gaya, lalu generate foto produk profesional di Dreamina tanpa mengubah bentuk, logo, dan warna asli produk.</p>
+    </div>
+    <span class="badge-honest">🔒 Foto tidak dikirim ke mana pun</span>
+  </div>
+
+  <div class="studio-grid">
+    <div>
+      <div class="card">
+        <div class="step-row"><span class="step-badge">1</span><h3 class="step-label">Upload foto produk</h3><span class="step-opt">Disarankan</span></div>
+        <div id="uploader-foto"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-row"><span class="step-badge">2</span><h3 class="step-label">Mau dibuat jadi apa?</h3></div>
+        <div class="opt-grid" id="grid-need" data-bind="foto.need" role="group" aria-label="Pilih kebutuhan visual"></div>
+        <div id="need-subopts"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-row"><span class="step-badge">3</span><h3 class="step-label">Info produk & gaya visual</h3></div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="f-nama">Nama produk</label>
+            <input class="input" id="f-nama" data-bind="foto.nama" placeholder="Contoh: Keripik Pisang Lumer"/>
+          </div>
+          <div class="field">
+            <label class="label" for="f-jenis">Jenis produk</label>
+            <select class="select" id="f-jenis" data-bind="foto.jenis"></select>
+          </div>
+          <div class="field full">
+            <label class="label" for="f-desc">Deskripsi singkat <small>(opsional)</small></label>
+            <input class="input" id="f-desc" data-bind="foto.desc" placeholder="Contoh: kemasan standing pouch kuning, isi 150 gr"/>
+            <span class="hint">Sebutkan kemasan/warna/bahan supaya AI lebih paham produknya.</span>
+          </div>
+          <div class="field full">
+            <span class="label" id="lbl-konsep">Konsep visual</span>
+            <div class="opt-grid" id="grid-konsep" data-bind="foto.konsep" role="group" aria-labelledby="lbl-konsep"></div>
+          </div>
+          <div class="field full">
+            <span class="label">Warna dominan latar / aksen</span>
+            <div class="color-row">
+              <label class="check" style="min-height:46px"><input type="checkbox" data-bind="foto.warnaAuto"/> Biarkan AI pilih yang cocok</label>
+              <input type="color" class="color-input" id="f-warna" data-bind="foto.warna" aria-label="Pilih warna dominan"/>
+              <span id="f-warna-name" class="hint"></span>
+            </div>
+            <div class="a-swatches" id="f-swatches" hidden></div>
+          </div>
+          <div class="field">
+            <label class="label" for="f-platform">Platform tujuan</label>
+            <select class="select" id="f-platform" data-bind="foto.platform"></select>
+          </div>
+          <div class="field">
+            <span class="label" id="lbl-rasio">Rasio gambar</span>
+            <div class="chips" id="chips-rasio" data-bind="foto.rasio" role="group" aria-labelledby="lbl-rasio"></div>
+            <span class="hint" id="rasio-hint"></span>
+          </div>
+        </div>
+
+        <div id="poster-fields" class="subopts" hidden>
+          <div class="subopts-title">🖋️ Teks yang mau ditulis di poster</div>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="p-judul">Judul utama</label><input class="input" id="p-judul" data-bind="foto.poster.judul" placeholder="Contoh: DISKON 30%"/></div>
+            <div class="field"><label class="label" for="p-sub">Sub-teks</label><input class="input" id="p-sub" data-bind="foto.poster.sub" placeholder="Contoh: Khusus pembelian pertama"/></div>
+            <div class="field"><label class="label" for="p-harga">Harga / promo</label><input class="input" id="p-harga" data-bind="foto.poster.harga" placeholder="Contoh: Rp25.000 → Rp17.500"/></div>
+            <div class="field"><label class="label" for="p-periode">Periode / tanggal</label><input class="input" id="p-periode" data-bind="foto.poster.periode" placeholder="Contoh: 1–7 Desember"/></div>
+            <div class="field"><label class="label" for="p-cta">Ajakan (CTA)</label><input class="input" id="p-cta" data-bind="foto.poster.cta" placeholder="Contoh: Order via WhatsApp"/></div>
+            <div class="field"><label class="label" for="p-kontak">Kontak / akun</label><input class="input" id="p-kontak" data-bind="foto.poster.kontak" placeholder="Contoh: @dapurbusari · 0812xxxx"/></div>
+          </div>
+          <p class="hint" style="margin-top:.5rem">Kolom kosong akan dibuatkan AI. Teks yang kamu isi akan diminta ditulis persis.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sticky">
+      <div class="card">
+        <div class="step-row"><span class="step-badge">4</span><h3 class="step-label">Prompt foto produk</h3></div>
+        <div class="dirty-note" id="dirty-foto" hidden><span>✏️ Prompt sudah kamu edit. Input baru belum dipakai.</span><button type="button" data-rebuild="foto">Susun Ulang</button></div>
+        <div class="prompt-head">
+          <label class="label" for="prompt-foto">Preview prompt <small>(bisa diedit)</small></label>
+          
+        </div>
+        <textarea class="prompt-box" id="prompt-foto" spellcheck="false"></textarea>
+        <div class="prompt-meta"><span data-count="prompt-foto"></span><span id="foto-mode-note"></span></div>
+        <div class="action-row">
+          <button class="btn btn-hero full" type="button" id="btn-dreamina">🎨 GENERATE DI DREAMINA <small>prompt disalin otomatis</small></button>
+          <button class="btn btn-copy" type="button" data-copy="prompt-foto">📋 Salin Prompt</button>
+          <button class="btn btn-outline" type="button" id="btn-edit-gpt">🤖 Alternatif: ChatGPT</button>
+        </div>
+        <div class="honest-note"><strong>Cara kerjanya:</strong> prompt (bahasa Inggris, ringkas, cocok untuk Dreamina) <strong>disalin otomatis</strong> dan Dreamina terbuka. Di Dreamina: <strong>upload foto produk</strong> sebagai referensi, <strong>tempel prompt</strong>, pilih rasio, lalu Generate. Tombol ChatGPT memakai prompt versi lengkap berbahasa Indonesia.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     C. AI VIDEO STUDIO
+     ===================================================== -->
+<section class="panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+  <div class="panel-intro">
+    <div>
+      <h2 class="panel-title">🎬 AI Video Studio</h2>
+      <p class="panel-desc">Isi detail produk, dapatkan konsep, storyboard per adegan, dan prompt siap tempel di Google Flow.</p>
+    </div>
+    <span class="badge-honest">🎟️ Bisa pakai akun Google gratis</span>
+  </div>
+
+  <div class="studio-grid">
+    <div>
+      <div class="card">
+        <div class="step-row"><span class="step-badge">1</span><h3 class="step-label">Foto produk sebagai referensi</h3><span class="step-opt">Opsional</span></div>
+        <div id="uploader-video"></div>
+        <button class="btn-ghost" type="button" id="btn-use-foto" hidden style="margin-top:.6rem">↪️ Pakai foto dari Studio Foto</button>
+      </div>
+
+      <div class="card">
+        <div class="step-row"><span class="step-badge">2</span><h3 class="step-label">Jenis video</h3></div>
+        <div class="opt-grid" id="grid-vtype" data-bind="video.type" role="group" aria-label="Pilih jenis video"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-row"><span class="step-badge">3</span><h3 class="step-label">Detail video</h3></div>
+        <div class="form-grid">
+          <div class="field"><label class="label" for="v-nama">Nama produk</label><input class="input" id="v-nama" data-bind="video.nama" placeholder="Contoh: Kopi Susu Gula Aren"/></div>
+          <div class="field"><label class="label" for="v-jenis">Jenis produk</label><select class="select" id="v-jenis" data-bind="video.jenis"></select></div>
+          <div class="field full"><label class="label" for="v-desc">Deskripsi produk</label><input class="input" id="v-desc" data-bind="video.desc" placeholder="Contoh: botol plastik 250 ml, label cokelat, es batu"/></div>
+          <div class="field full"><label class="label" for="v-konsep">Konsep / pesan utama <small>(opsional)</small></label><textarea class="textarea" id="v-konsep" data-bind="video.konsep" placeholder="Contoh: teman begadang mahasiswa, manisnya pas, harga ramah kantong"></textarea></div>
+          <div class="field full"><label class="label" for="v-audiens">Target audiens</label><input class="input" id="v-audiens" data-bind="video.audiens" placeholder="Contoh: mahasiswa & pekerja muda"/></div>
+          <div class="field full"><span class="label" id="lbl-durasi">Durasi</span><div class="chips" id="chips-durasi" data-bind="video.durasi" role="group" aria-labelledby="lbl-durasi"></div><span class="hint">Flow membuat klip ±8 detik per generate. Video lebih panjang = beberapa klip yang digabung.</span></div>
+          <div class="field"><span class="label" id="lbl-vrasio">Rasio video</span><div class="chips" id="chips-vrasio" data-bind="video.rasio" role="group" aria-labelledby="lbl-vrasio"></div></div>
+          <div class="field"><label class="label" for="v-platform">Platform tujuan</label><select class="select" id="v-platform" data-bind="video.platform"></select></div>
+          <div class="field full"><span class="label" id="lbl-gayav">Gaya video</span><div class="chips" id="chips-gayav" data-bind="video.gaya" role="group" aria-labelledby="lbl-gayav"></div></div>
+          <div class="field"><label class="label" for="v-audio">Audio di video</label><select class="select" id="v-audio" data-bind="video.audio"></select></div>
+          <div class="field"><span class="label" id="lbl-lang">Bahasa prompt Flow</span><div class="chips" id="chips-lang" data-bind="video.lang" role="group" aria-labelledby="lbl-lang"></div><span class="hint">Inggris biasanya lebih akurat di Flow.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sticky">
+      <div class="card">
+        <div class="step-row"><span class="step-badge">4</span><h3 class="step-label">Storyboard & prompt Flow</h3></div>
+        <div id="video-output" aria-live="polite"></div>
+        <div class="action-row">
+          <button class="btn btn-flow full" type="button" id="btn-open-flow">🎬 BUKA GOOGLE FLOW <small>prompt adegan 1 disalin otomatis</small></button>
+          <button class="btn btn-copy" type="button" id="btn-copy-allprompts">📋 Salin Semua Prompt</button>
+          <button class="btn btn-gpt" type="button" id="btn-video-gpt">🤖 Matangkan di ChatGPT</button>
+        </div>
+        <details class="more">
+          <summary>📝 Lihat / edit storyboard lengkap sebagai teks</summary>
+          <div>
+            <div class="dirty-note" id="dirty-video" hidden><span>✏️ Teks sudah kamu edit.</span><button type="button" data-rebuild="video">Susun Ulang</button></div>
+            <textarea class="prompt-box" id="prompt-video" spellcheck="false" aria-label="Storyboard lengkap"></textarea>
+            <div class="inline-actions"><button class="btn-ghost" type="button" data-copy="prompt-video">📋 Salin Storyboard Lengkap</button></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">PostMudah AI Creative Studio 🇮🇩 · Prompt disusun di perangkatmu. Proses AI berjalan di ChatGPT, Gemini, atau Google Flow memakai akun kamu sendiri.</footer>
+</main>
+
+<!-- ===== MODAL GENERIK ===== -->
+<div class="modal-overlay" id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head"><h2 id="modal-title">Panduan</h2><button class="modal-close" type="button" id="modal-close" aria-label="Tutup">✕</button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   KONFIGURASI
+   Tahap 1 = "handoff mode": aplikasi menyusun prompt, lalu
+   membuka ChatGPT / Gemini / Google Flow. Tidak ada API key.
+   Untuk integrasi API langsung di masa depan, JANGAN taruh key
+   di sini: buat backend sendiri (lihat Panduan → Untuk Developer).
+   ========================================================= */
+const CONFIG = {
+  maxFileMB: 10,
+  allowedTypes: ['image/jpeg','image/png','image/webp'],
+  allowedExt: ['jpg','jpeg','png','webp'],
+  urls: {
+    chatgpt: 'https://chatgpt.com/',
+    gemini: 'https://gemini.google.com/app',
+    flow: 'https://flow.google.com/',
+    dreamina: 'https://dreamina.capcut.com/tools/ai-image-generator'
+  },
+  maxPrefillChars: 12000,      // di atas ini, ChatGPT dibuka tanpa prompt (pakai clipboard saja)
+  shortQueryChars: 1500,       // prompt pendek pakai ?q=, prompt panjang pakai #?q= (lebih andal)
+  backendUrl: null,            // contoh nanti: 'https://api.postmudah.id' (belum dipakai)
+  storageKey: 'postmudah-workshop-v1'
+};
+
+/* =========================================================
+   UTIL
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const getPath = (o,p) => p.split('.').reduce((a,k)=>a==null?undefined:a[k], o);
+const setPath = (o,p,v) => { const ks=p.split('.'); const last=ks.pop(); const t=ks.reduce((a,k)=>(a[k]??=( {} )),o); t[last]=v; };
+const fmtSize = b => b>1048576 ? (b/1048576).toFixed(1)+' MB' : Math.round(b/1024)+' KB';
+const debounce = (fn, ms) => { let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms); }; };
+
+let toastTimer;
+function toast(msg, ms=3200){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), ms);
+}
+
+/* Salin teks: sinkron dulu (aman sebelum pindah tab), lalu Clipboard API */
+function copySync(text){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus({preventScroll:true}); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+async function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+  }
+  return copySync(text);
+}
+function copyForHandoff(text){
+  const ok = copySync(text);
+  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(text).catch(()=>{}); }
+  return ok;
+}
+function openTab(url){
+  const w = window.open(url, '_blank');
+  if(w){ try{ w.opener = null; }catch(e){} return true; }
+  return false;
+}
+
+/* Warna */
+function hexToRgb(h){ h=h.replace('#',''); if(h.length===3) h=h.split('').map(c=>c+c).join(''); const n=parseInt(h,16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+function rgbToHex(r,g,b){ return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join(''); }
+function rgbToHsl(r,g,b){ r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0,s=0; const l=(mx+mn)/2;
+  if(mx!==mn){ const d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn); h = mx===r?((g-b)/d+(g<b?6:0)) : mx===g?((b-r)/d+2):((r-g)/d+4); h*=60; }
+  return {h,s,l}; }
+function colorName(hex){
+  const [r,g,b]=hexToRgb(hex); const {h,s,l}=rgbToHsl(r,g,b);
+  const N=(id,en)=>({id,en});
+  if(l<0.11) return N('hitam','black');
+  if(l>0.94 && s<0.35) return N('putih','white');
+  if(s<0.13) return l>0.72?N('abu-abu muda','light grey'):l<0.32?N('abu-abu tua','charcoal grey'):N('abu-abu','grey');
+  if(h<12||h>=345) return l<0.32?N('merah marun','maroon'):l>0.78?N('merah muda','light pink'):N('merah','red');
+  if(h<40){ if(l<0.42) return N('cokelat','brown'); if(l>0.8) return N('krem/peach','peach cream'); return s<0.55?N('cokelat muda','tan'):N('oranye','orange'); }
+  if(h<64){ if(l<0.38) return N('cokelat keemasan','golden brown'); if(l>0.82) return N('krem','cream'); return s<0.5?N('khaki','khaki'):N('kuning','yellow'); }
+  if(h<90) return l<0.35?N('hijau zaitun','olive green'):N('hijau limau','lime green');
+  if(h<160) return l<0.3?N('hijau tua','dark green'):l>0.8?N('hijau mint','mint green'):N('hijau','green');
+  if(h<195) return l>0.75?N('biru muda tosca','light teal'):N('tosca','teal');
+  if(h<245) return l<0.3?N('biru navy','navy blue'):l>0.78?N('biru muda','light blue'):N('biru','blue');
+  if(h<285) return l>0.78?N('lavender','lavender'):N('ungu','purple');
+  if(h<320) return l<0.35?N('ungu tua','plum'):N('magenta','magenta');
+  return l>0.75?N('pink pastel','pastel pink'):N('pink','pink');
+}
+
+/* =========================================================
+   STATE + PENYIMPANAN LOKAL
+   ========================================================= */
+const DEFAULT_STATE = {
+  tab:'konten',
+  konten:{fitur:'kalender',bisnis:'',produk:'',target:'',platform:'Instagram',tujuan:'jualan',gaya:'santai'},
+  foto:{need:'produk',nama:'',jenis:'makanan',desc:'',konsep:'minimalis',warna:'#6c63ff',warnaAuto:true,platform:'ig-feed',rasio:'4:5',
+    opts:{cahaya:true,bg:true,premium:true,props:false,komposisi:true,studio:true},
+    food:{selera:true,cahaya:true,komposisi:true,setting:'kayu'},
+    fashion:{mode:'model',model:'hijab'},
+    poster:{tipe:'diskon',judul:'',sub:'',harga:'',periode:'',cta:'',kontak:''},
+    life:{setting:'rumah',tangan:false,orang:true}},
+  visual:{jenis:'poster',judul:'',sub:'',gaya:'ceria',rasio:'4:5'},
+  video:{type:'promosi',nama:'',jenis:'minuman',desc:'',konsep:'',audiens:'',durasi:'16',rasio:'9:16',gaya:'commercial',platform:'TikTok',audio:'musik',lang:'en'},
+  prefs:{font:false,contrast:false},
+  lib:{custom:{},vals:{},cat:'semua'}
+};
+function deepMerge(base, add){
+  if(typeof base!=='object'||base===null||Array.isArray(base)) return add===undefined?base:add;
+  const out={...base};
+  if(add && typeof add==='object') for(const k of Object.keys(add)) out[k] = (k in base) ? deepMerge(base[k], add[k]) : add[k];
+  return out;
+}
+let S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+try{ const raw = localStorage.getItem(CONFIG.storageKey); if(raw) S = deepMerge(S, JSON.parse(raw)); }catch(e){}
+const saveNow = ()=>{ try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); }catch(e){} };
+const save = debounce(saveNow, 300);
+window.addEventListener('pagehide', saveNow);
+
+/* Foto (tidak disimpan ke localStorage, hanya di memori tab ini) */
+const IMG = { foto:null, video:null }; // {file, url, analysis, w, h}
+
+
+/* =========================================================
+   DATA: AI CONTENT ASSISTANT
+   ========================================================= */
+const PLATFORMS = {
+  'Instagram':{fmt:'Reels, carousel, foto feed, dan Story',formats:'Reels / Carousel / Foto / Story',note:'Reels untuk jangkauan, carousel untuk edukasi yang disimpan, Story untuk interaksi harian',hashtag:true,cta:'DM, link di bio, atau simpan postingan'},
+  'TikTok':{fmt:'video vertikal 15–60 detik',formats:'Video / Photo mode / Live',note:'3 detik pertama menentukan, pakai teks di layar dan audio yang sedang ramai',hashtag:true,cta:'komentar, keranjang kuning/TikTok Shop, atau DM'},
+  'Facebook':{fmt:'post foto/teks, video, grup komunitas, dan Marketplace',formats:'Foto / Video / Teks / Post di Grup',note:'audiens cenderung lebih dewasa, cerita dan testimoni bekerja baik, manfaatkan grup lokal',hashtag:true,cta:'kirim pesan Messenger/WhatsApp atau komentar'},
+  'WhatsApp':{fmt:'Status WhatsApp, pesan broadcast, dan katalog WhatsApp Business',formats:'Status / Broadcast / Katalog',note:'pesan harus terasa personal, singkat, tidak spam, tanpa hashtag',hashtag:false,cta:'langsung balas chat untuk pesan'},
+  'YouTube Shorts':{fmt:'video vertikal maksimal 60 detik',formats:'Shorts / Postingan komunitas',note:'judul jelas, hook cepat, cocok untuk tutorial singkat',hashtag:true,cta:'subscribe, komentar, atau link di deskripsi'},
+  'Shopee / Tokopedia':{fmt:'halaman produk marketplace',formats:'Halaman produk / Feed / Live',note:'judul berisi kata kunci yang dicari pembeli, deskripsi jelas dan lengkap',hashtag:false,cta:'klik beli / masukkan keranjang'}
+};
+const GOALS = {
+  jualan:{l:'Jualan / closing',cta:'ajakan beli yang jelas dan mudah (chat, checkout, atau order)'},
+  promo:{l:'Promo / diskon',cta:'ajakan memanfaatkan promo sebelum berakhir, tanpa terkesan memaksa'},
+  launching:{l:'Launching produk baru',cta:'ajakan mencoba produk baru / pre-order'},
+  awareness:{l:'Biar makin dikenal (awareness)',cta:'ajakan follow, simpan, atau bagikan'},
+  engagement:{l:'Interaksi (komen, share, simpan)',cta:'pertanyaan yang memancing komentar dan ajakan share'},
+  edukasi:{l:'Edukasi pelanggan',cta:'ajakan simpan konten dan tanya-tanya lewat komentar/DM'},
+  repeat:{l:'Pelanggan beli lagi (repeat order)',cta:'ajakan order lagi, program member atau langganan'}
+};
+const TONES = {santai:{l:'😄 Santai',d:'santai dan akrab, seperti ngobrol sama teman'},profesional:{l:'💼 Profesional',d:'profesional tapi tetap hangat'},lucu:{l:'🤭 Lucu',d:'lucu dan ringan, boleh pakai humor sehari-hari'},hangat:{l:'🤗 Hangat',d:'hangat, tulus, dan penuh empati'},premium:{l:'💎 Elegan',d:'elegan dan berkelas, tidak lebay'}};
+
+const FITUR = {
+  kalender:{icon:'📅',l:'Kalender Konten',d:'Jadwal posting 1 bulan',build:c=>`TUGAS
+Buatkan kalender konten ${c.s.platform} untuk 4 minggu ke depan.
+
+YANG SAYA BUTUHKAN
+1. Frekuensi posting ideal per minggu untuk UMKM yang mengelola akun sendiri, beserta alasannya.
+2. Jam posting yang disarankan sebagai titik awal, plus cara mengeceknya lagi lewat Insight/Analytics.
+3. 4–5 pilar konten (misalnya edukasi, promosi, behind the scene, testimoni, hiburan) dan porsi persentasenya.
+4. Tabel kalender dengan kolom: Minggu | Hari | Pilar | Ide/Judul Konten | Format (${c.P.formats}) | Hook pembuka | CTA.
+5. Tandai momen yang bisa dipakai untuk promo bulan ini (tanggal kembar, tanggal gajian, hari besar nasional).
+6. Tips produksi batch: cara membuat stok konten 1 minggu dalam 1–2 jam.
+
+FORMAT HASIL
+Tabel rapi yang bisa langsung disalin ke Google Sheets, lalu ringkasan poin di bawahnya.`},
+  ide:{icon:'💡',l:'Ide Konten',d:'Bingung mau posting apa',build:c=>`TUGAS
+Carikan 8 ide konten ${c.s.platform} untuk ${c.name} yang bisa saya buat minggu ini.
+
+UNTUK SETIAP IDE, BERIKAN
+- Judul / angle yang spesifik (bukan ide umum seperti "posting produk")
+- Format (${c.P.formats})
+- Kalimat pembuka (hook) 1 kalimat
+- Kenapa ide ini cocok untuk target konsumen saya dan untuk ${c.s.platform} sekarang
+- Bahan yang perlu disiapkan (foto/video apa yang harus diambil)
+- CTA di akhir konten
+
+Campurkan pilar: edukasi, promosi halus, behind the scene, testimoni/bukti sosial, dan hiburan/tren.
+
+FORMAT HASIL
+Tabel dengan kolom: No | Ide | Format | Hook | Alasan | Bahan | CTA.`},
+  caption:{icon:'✍️',l:'Caption Jualan',d:'Teks di bawah foto/video',build:c=>`TUGAS
+Tuliskan 5 caption ${c.s.platform} untuk ${c.name}, masing-masing dengan pendekatan berbeda:
+1. AIDA (perhatian → minat → keinginan → aksi)
+2. PAS (masalah → bikin terasa → solusi)
+3. Storytelling (cerita pendek pelanggan atau di balik layar)
+4. Listicle (3–5 poin manfaat)
+5. Soft selling (ngobrol santai, jualan terselip)
+
+SYARAT
+- Kalimat pertama harus bikin orang berhenti scroll.
+- Gaya bahasa ${c.T.d}, bukan seperti iklan kaku.
+- Ada nilai, manfaat, atau cerita yang bikin orang baca sampai habis.
+- Tutup dengan ajakan yang tidak memaksa: ${c.G.cta}.
+${c.P.hashtag ? '- Di bawah tiap caption, beri 8–12 hashtag: campuran populer, niche, dan lokal.' : '- Jangan pakai hashtag. Untuk tiap caption buat juga versi super singkat (maks 2 baris) untuk Status/teks pendek.'}
+
+FORMAT HASIL
+Beri judul pendekatan di atas tiap caption agar mudah dipilih.`},
+  copy:{icon:'📢',l:'Copywriting Iklan',d:'Teks iklan Meta / TikTok Ads',build:c=>`TUGAS
+Buatkan copywriting iklan berbayar untuk ${c.name} yang tayang di ${c.s.platform}${c.s.platform==='WhatsApp'?' (iklan klik-ke-WhatsApp dari Facebook/Instagram)':''}.
+
+BERIKAN 3 VERSI DENGAN ANGLE BERBEDA
+A. Masalah → solusi
+B. Manfaat utama / hasil yang didapat
+C. Bukti sosial + urgensi (testimoni, jumlah pembeli, stok/waktu terbatas — pakai placeholder jika saya belum punya datanya)
+
+UNTUK SETIAP VERSI
+- Primary text versi pendek (maks 125 karakter) dan versi panjang (3–5 kalimat)
+- Headline (maks 40 karakter)
+- Deskripsi singkat (maks 30 karakter)
+- Rekomendasi tombol CTA (contoh: Kirim Pesan, Belanja Sekarang, Pelajari Selengkapnya)
+- Ide visual iklan yang cocok (foto/video apa)
+${c.s.platform==='WhatsApp'?'- Template pesan pembuka otomatis saat calon pembeli klik ke WhatsApp':''}
+
+CATATAN
+Hindari klaim berlebihan atau kata yang berisiko ditolak kebijakan iklan (misalnya "100% pasti", "paling murah se-Indonesia").`},
+  hook:{icon:'🎯',l:'Hook Video',d:'Biar orang tidak skip',build:c=>`TUGAS
+Penonton saya sering pergi di 3 detik pertama. Buatkan 10 hook pembuka video ${c.s.platform} untuk ${c.name}.
+
+VARIASIKAN JENISNYA
+Pertanyaan, fakta mengejutkan, pain point, POV, before–after, angka/list, salah kaprah, dan tantangan.
+
+UNTUK SETIAP HOOK
+- Kalimat yang diucapkan (maks 12 kata)
+- Teks di layar (maks 6 kata)
+- Visual di 3 detik pertama (apa yang terlihat di kamera)
+- Alasan singkat kenapa ini bikin orang tidak skip
+
+FORMAT HASIL
+Tabel: No | Jenis | Ucapan | Teks di layar | Visual | Alasan.`},
+  strategi:{icon:'🚀',l:'Strategi Promosi',d:'Rencana promo 30 hari',build:c=>`TUGAS
+Susun strategi promosi 30 hari untuk ${c.name} dengan fokus utama di ${c.s.platform}.
+
+ISI STRATEGI
+1. Analisis singkat: keunggulan yang bisa ditonjolkan dan alasan orang membeli.
+2. 3 ide program promo yang cocok untuk UMKM (misalnya bundling, diskon waktu terbatas, giveaway, referral, member). Untuk tiap ide: mekanisme, contoh hitungan sederhana agar tetap untung, dan risiko yang perlu diwaspadai.
+3. Timeline per minggu (minggu 1–4): apa yang dilakukan, konten apa, dan channel mana.
+4. Dua opsi: tanpa biaya iklan, dan dengan budget iklan kecil (jelaskan cara mulai bertahap).
+5. Angka yang perlu dipantau setiap minggu (KPI sederhana) dan target realistis.
+6. Checklist harian 15 menit untuk pemilik usaha.
+
+FORMAT HASIL
+Pakai judul per bagian, poin-poin singkat, dan satu tabel timeline.`},
+  marketplace:{icon:'🛒',l:'Deskripsi Marketplace',d:'Judul & deskripsi Shopee/Tokopedia',build:c=>`TUGAS
+Buatkan judul dan deskripsi produk marketplace (Shopee/Tokopedia) untuk ${c.name}.
+
+YANG SAYA BUTUHKAN
+1. 3 opsi judul produk yang mengandung kata kunci pencarian (±60–70 karakter), urutan: kata kunci utama + jenis + keunggulan + varian.
+2. Deskripsi lengkap dengan struktur:
+   - Pembuka 2 kalimat berisi manfaat utama
+   - Keunggulan produk (bullet ✅)
+   - Spesifikasi (beri placeholder seperti [ukuran], [berat], [isi], [bahan] jika saya belum memberi data)
+   - Cara pakai / penyimpanan / perawatan
+   - Isi paket
+   - Info pengiriman & garansi/retur (placeholder)
+   - 3 FAQ yang sering ditanyakan pembeli
+3. 10 kata kunci / tag pencarian yang relevan.
+4. Saran 5 foto produk yang wajib ada di etalase (foto utama, detail, ukuran, cara pakai, testimoni).
+
+CATATAN
+Bahasa jelas dan meyakinkan, tidak berlebihan, mudah dibaca di layar HP.`},
+  hashtag:{icon:'#️⃣',l:'Hashtag & CTA',d:'Hashtag + ajakan bertindak',build:c=>c.P.hashtag?`TUGAS
+Buatkan paket hashtag dan CTA untuk konten ${c.s.platform} ${c.name}.
+
+HASHTAG
+- Set A (populer, jangkauan luas): 10 hashtag
+- Set B (niche, sesuai produk): 10 hashtag
+- Set C (lokal/komunitas, sesuaikan dengan kota target): 10 hashtag
+- Jelaskan cara merotasi set agar tidak terlihat spam, dan berapa jumlah ideal per posting di ${c.s.platform}.
+
+CTA
+Buat 12 variasi CTA siap pakai, dikelompokkan berdasarkan tujuan: komentar, simpan, share, DM/WhatsApp, klik link, dan beli sekarang. Sesuaikan dengan tujuan utama saya: ${c.G.l}.`:`TUGAS
+${c.s.platform} tidak memakai hashtag, jadi buatkan paket kata kunci & CTA untuk ${c.name}.
+
+YANG SAYA BUTUHKAN
+- 15 kata kunci yang biasa diketik calon pembeli saat mencari produk ini.
+- 12 variasi CTA siap pakai untuk ${c.s.platform}, dikelompokkan: tanya harga, order sekarang, promo terbatas, ajak teman, dan repeat order.
+- 5 template pesan pendek (maks 3 baris) yang terasa personal dan tidak seperti spam.`},
+  desain:{icon:'🎨',l:'Desain Visual',d:'Konsep poster & gambar',build:c=>`TUGAS
+Buatkan konsep desain visual untuk konten ${c.s.platform} ${c.name}.
+
+YANG SAYA BUTUHKAN
+→ Konsep visual: tema, mood, dan nuansa yang cocok untuk target konsumen saya
+→ Elemen yang harus ada (teks utama, sub-teks, ikon, foto produk, logo)
+→ Tata letak / komposisi yang disarankan, sesuai rasio ${c.s.platform==='Instagram'?'4:5 (feed) atau 9:16 (Story/Reels)':c.s.platform==='Facebook'?'1:1 atau 4:5':'9:16'}
+→ Gaya font (bold, elegan, playful) beserta contoh nama font gratis (Google Fonts)
+→ Palet warna 4–5 warna lengkap dengan kode hex
+→ Prompt siap pakai untuk membuat gambarnya di ChatGPT Images
+
+Format hasil rapi agar bisa langsung dipakai di Canva atau ChatGPT.
+(Tips: untuk mengedit foto produk asli, gunakan menu Foto di PostMudah.)`},
+  brief:{icon:'📋',l:'Brief Konten',d:'Panduan lengkap 1 konten',build:c=>`TUGAS
+Buatkan brief konten lengkap untuk 1 konten ${c.s.platform} tentang ${c.name}.
+
+ISI BRIEF
+→ Judul dan angle yang unik
+→ Target audiens dan masalah/keinginan mereka
+→ Satu pesan utama yang mau disampaikan
+→ Format konten (${c.P.formats}) dan durasi/jumlah slide
+→ Outline/skrip per bagian (detik ke berapa atau slide ke berapa)
+→ Shot list: daftar foto/video yang harus diambil pakai HP
+→ Caption siap pakai${c.P.hashtag?' + hashtag':''}
+→ CTA di akhir: ${c.G.cta}
+→ Gambaran visual dan suasana
+
+Format rapi agar bisa langsung dieksekusi sendiri.`}
+};
+
+const QUICK = [
+  {icon:'📅',l:'Jadwal posting 1 bulan',plat:'Instagram',fitur:'kalender',tujuan:'jualan'},
+  {icon:'💡',l:'Ide konten minggu ini',plat:'TikTok',fitur:'ide',tujuan:'awareness'},
+  {icon:'✍️',l:'Caption jualan',plat:'Instagram',fitur:'caption',tujuan:'jualan'},
+  {icon:'🎯',l:'Hook biar ga di-skip',plat:'TikTok',fitur:'hook',tujuan:'engagement'},
+  {icon:'📢',l:'Copy iklan Meta',plat:'Facebook',fitur:'copy',tujuan:'jualan'},
+  {icon:'🛒',l:'Deskripsi Shopee/Tokopedia',plat:'Shopee / Tokopedia',fitur:'marketplace',tujuan:'jualan'},
+  {icon:'🚀',l:'Strategi promo 30 hari',plat:'WhatsApp',fitur:'strategi',tujuan:'promo'},
+  {icon:'#️⃣',l:'Hashtag & CTA',plat:'Instagram',fitur:'hashtag',tujuan:'engagement'},
+  {icon:'🎨',l:'Desain poster konten',plat:'Instagram',fitur:'desain',tujuan:'promo'},
+  {icon:'📋',l:'Brief 1 konten lengkap',plat:'Instagram',fitur:'brief',tujuan:'jualan'}
+];
+
+function promptKonten(s){
+  const P=PLATFORMS[s.platform], G=GOALS[s.tujuan], T=TONES[s.gaya];
+  const kosong='(belum diisi — asumsikan yang paling umum untuk UMKM sejenis dan sebutkan asumsimu)';
+  const name = s.bisnis ? `${s.bisnis}${s.produk?` (${s.produk})`:''}` : (s.produk || 'usaha saya');
+  const body = FITUR[s.fitur].build({s,P,G,T,name});
+  return `Kamu adalah social media strategist dan copywriter berpengalaman yang paham perilaku konsumen dan pasar UMKM Indonesia.
+
+KONTEKS BISNIS
+- Nama bisnis: ${s.bisnis || kosong}
+- Produk/jasa: ${s.produk || kosong}
+- Target konsumen: ${s.target || kosong}
+- Platform: ${s.platform} (${P.fmt})
+- Tujuan konten: ${G.l}
+- Gaya bahasa: ${T.d}
+
+${body}
+
+ATURAN
+- Pakai bahasa Indonesia sehari-hari yang mudah dipahami, hindari istilah marketing yang rumit.
+- Semua ide harus realistis dibuat sendiri pakai HP dengan budget kecil.
+- Sesuaikan dengan karakter ${s.platform}: ${P.note}.
+- Arahkan ajakan (CTA) ke: ${G.cta}.
+- Kalau ada info penting yang kurang, tetap berikan hasil terbaikmu dulu, lalu ajukan maksimal 3 pertanyaan singkat di akhir.`;
+}
+
+/* =========================================================
+   DATA: KATEGORI PRODUK (dipakai Foto & Video)
+   Tiap kategori punya arahan visual sendiri → prompt tidak generik
+   ========================================================= */
+const CATS = {
+  makanan:{l:'Makanan',icon:'🍱',
+    id:{subj:'hidangan/makanan',surf:'meja kayu, talenan, atau piring keramik',props:'bahan mentah segar, rempah, daun, serbet kain, alat makan',light:'cahaya samping lembut (side light) yang menonjolkan tekstur dan uap',angle:'sudut 45° untuk hidangan bertumpuk, top-down (flat lay) untuk hidangan datar',texture:'tekstur renyah, saus/kuah mengilap, uap tipis jika hangat, remah alami',grade:'hangat dengan saturasi natural yang menggugah selera',detail:'jenis makanan, porsi, isian, cara penyajian, wadah/kemasan',motion:'uap hangat naik perlahan, saus menetes, taburan jatuh pelan',sfx:'desis penggorengan dan suara renyah'},
+    en:{subj:'food dish',surf:'a rustic wooden table and ceramic plate',props:'fresh raw ingredients, spices, a linen napkin',motion:'gentle steam rising, glossy sauce drizzling, garnish falling in slow motion',sfx:'sizzling and crunchy sounds'}},
+  minuman:{l:'Minuman',icon:'🥤',
+    id:{subj:'minuman dalam gelas/botol',surf:'meja marmer atau kayu dengan percikan air',props:'es batu, irisan buah, biji kopi/daun teh, sedotan',light:'backlight dan rim light agar cairan terlihat jernih dan bercahaya',angle:'eye-level sedikit dari bawah agar botol/gelas terlihat gagah',texture:'butiran embun di permukaan dingin, es batu jernih, gelembung/lapisan cairan',grade:'segar dan cerah dengan kontras bersih',detail:'bentuk botol/gelas, label, tutup, warna cairan',motion:'tetesan embun meluncur, es batu berputar, cairan dituang membentuk percikan',sfx:'denting es batu dan suara tuangan'},
+    en:{subj:'beverage in a glass or bottle',surf:'a marble counter with water droplets',props:'ice cubes, fruit slices, coffee beans',motion:'condensation droplets sliding down, ice cubes swirling, liquid pouring with a splash',sfx:'ice clinking and pouring sounds'}},
+  fashion:{l:'Fashion / pakaian',icon:'👕',
+    id:{subj:'produk pakaian',surf:'latar studio polos atau sudut butik',props:'hanger kayu, tanaman, aksesori pelengkap',light:'softbox besar merata agar warna kain akurat',angle:'eye-level untuk model, top-down untuk flat lay',texture:'serat kain, jahitan rapi, jatuhnya bahan (drape), tanpa kusut',grade:'netral dan akurat warna, sedikit hangat',detail:'motif, warna kain, potongan, jahitan, kancing, label/tag merek',motion:'kain bergerak lembut tertiup angin, berkibar saat model berputar',sfx:'desir kain'},
+    en:{subj:'clothing item',surf:'a clean studio backdrop or boutique corner',props:'wooden hanger, plants, matching accessories',motion:'fabric flowing gently in the breeze, swirling as the model turns',sfx:'soft fabric rustle'}},
+  aksesoris:{l:'Hijab & aksesoris',icon:'🧕',
+    id:{subj:'aksesoris (hijab/tas/perhiasan/sepatu)',surf:'kain satin, beludru, atau nampan akrilik',props:'bunga kering, kotak hadiah, cermin kecil',light:'cahaya lembut dengan highlight kecil untuk kilau material',angle:'close-up 45° dan makro untuk detail',texture:'kilau logam, tekstur kulit/kain, jahitan dan ornamen',grade:'elegan, lembut, kontras halus',detail:'bentuk, ornamen, logo, warna material',motion:'kilau cahaya bergerak di permukaan, kain hijab melambai pelan',sfx:'denting halus perhiasan'},
+    en:{subj:'fashion accessory',surf:'satin fabric or a velvet tray',props:'dried flowers, a gift box',motion:'light glints traveling across the surface, soft fabric waving',sfx:'delicate chime'}},
+  kecantikan:{l:'Kecantikan / skincare',icon:'🧴',
+    id:{subj:'produk kecantikan/skincare',surf:'podium marmer, akrilik bening, atau batu alam',props:'daun hijau, bunga, tetesan air, swatch tekstur krim',light:'cahaya terang dan bersih (high-key) dengan refleksi lembut',angle:'eye-level frontal agar label terbaca, sedikit dari atas untuk set produk',texture:'tekstur krim/serum, tetesan air, permukaan kemasan mengilap',grade:'bersih, segar, warna pastel atau putih bersih',detail:'bentuk botol/jar, label, logo, warna kemasan, tutup/pump',motion:'riak air di sekitar produk, tetesan serum jatuh perlahan, kelopak bunga melayang',sfx:'tetesan air dan riak lembut'},
+    en:{subj:'skincare product',surf:'a marble podium with clear acrylic blocks',props:'green leaves, flower petals, water droplets, cream swatch',motion:'water ripples around the product, a serum drop falling slowly, petals floating',sfx:'soft water drops'}},
+  kerajinan:{l:'Kerajinan / handmade',icon:'🧺',
+    id:{subj:'produk kerajinan tangan',surf:'kayu tua, linen, atau tikar anyaman',props:'benang, alat kerja tangan, tanaman, kain tenun',light:'cahaya jendela alami yang hangat dari samping',angle:'45° dan detail makro untuk menunjukkan buatan tangan',texture:'serat alami, guratan tangan, ketidaksempurnaan autentik yang indah',grade:'hangat, earthy, natural',detail:'bentuk, motif, material, warna asli, ciri khas buatan tangan',motion:'tangan perajin merapikan detail, debu halus terkena cahaya',sfx:'ketukan kayu dan gesekan anyaman'},
+    en:{subj:'handmade craft product',surf:'aged wood and linen',props:'yarn, hand tools, woven fabric, plants',motion:'artisan hands adjusting details, fine dust floating in a sunbeam',sfx:'wood tapping and weaving sounds'}},
+  elektronik:{l:'Elektronik / gadget',icon:'🎧',
+    id:{subj:'produk elektronik/gadget',surf:'permukaan gelap glossy atau gradasi abu-abu',props:'minimal, garis cahaya neon, kabel rapi',light:'rim light dan garis cahaya (light strip) yang menegaskan bentuk',angle:'3/4 view sedikit dari bawah, dan close-up detail tombol/port',texture:'tepi presisi, refleksi bersih, material matte/glossy',grade:'dingin, modern, kontras tinggi',detail:'bentuk, logo, tombol, port, warna body',motion:'garis cahaya menyapu bodi produk, produk berputar perlahan',sfx:'klik halus dan whoosh'},
+    en:{subj:'electronic gadget',surf:'a dark glossy surface with a grey gradient',props:'minimal neon light strips',motion:'a light streak sweeping across the body, product rotating slowly',sfx:'subtle clicks and whooshes'}},
+  rumah:{l:'Rumah tangga / dekorasi',icon:'🏠',
+    id:{subj:'produk rumah tangga/dekorasi',surf:'interior rumah yang rapi dan terang',props:'tanaman hias, buku, tekstil rumah',light:'cahaya siang alami dari jendela',angle:'eye-level seperti foto interior',texture:'material asli (kayu, keramik, kain) terlihat jelas',grade:'terang, hangat, nyaman',detail:'bentuk, ukuran proporsional, warna, material, logo',motion:'tirai bergerak pelan, sinar matahari bergeser',sfx:'suasana rumah yang tenang'},
+    en:{subj:'home product',surf:'a bright, tidy home interior',props:'house plants, books, home textiles',motion:'curtains moving gently, sunlight shifting across the room',sfx:'calm home ambience'}},
+  herbal:{l:'Herbal / kesehatan',icon:'🌿',
+    id:{subj:'produk herbal/jamu/kesehatan',surf:'kayu, daun pisang, atau batu alam',props:'rempah segar (jahe, kunyit, sereh), daun, gelas jamu',light:'cahaya alami pagi yang lembut',angle:'45° dengan rempah di sekeliling',texture:'rempah segar, serbuk, cairan jernih',grade:'natural, hijau-kuning hangat',detail:'kemasan, label, logo, nomor izin edar jika ada',motion:'rempah jatuh pelan, cairan dituang ke gelas',sfx:'suara alam pagi'},
+    en:{subj:'herbal wellness product',surf:'natural wood with banana leaves',props:'fresh ginger, turmeric, lemongrass',motion:'spices falling slowly, herbal drink pouring into a glass',sfx:'gentle morning nature sounds'}},
+  anak:{l:'Mainan / produk anak',icon:'🧸',
+    id:{subj:'produk anak/mainan',surf:'latar pastel ceria atau kamar anak',props:'balok warna-warni, awan kertas, boneka lembut',light:'terang merata dan lembut',angle:'eye-level setinggi anak',texture:'material lembut dan aman, warna cerah',grade:'ceria, pastel, hangat',detail:'bentuk, warna, logo, label usia/keamanan',motion:'mainan bergerak ringan, konfeti lembut',sfx:'tawa ceria dan musik riang'},
+    en:{subj:"children's product",surf:'a cheerful pastel backdrop',props:'colorful blocks, paper clouds, soft toys',motion:'toys moving playfully, soft confetti falling',sfx:'cheerful playful music'}},
+  lainnya:{l:'Lainnya',icon:'📦',
+    id:{subj:'produk',surf:'permukaan bersih yang sesuai karakter produk',props:'properti sederhana yang relevan dengan fungsi produk',light:'softbox lembut dengan bayangan natural',angle:'eye-level 3/4 view',texture:'material produk terlihat jelas dan tajam',grade:'natural dan bersih',detail:'bentuk, logo, label, warna kemasan',motion:'cahaya bergerak lembut di permukaan produk',sfx:'suasana yang sesuai'},
+    en:{subj:'product',surf:'a clean surface that suits the product',props:'simple relevant props',motion:'soft light moving across the product surface',sfx:'fitting ambient sound'}}
+};
+
+/* =========================================================
+   DATA: IMAGE STUDIO
+   ========================================================= */
+const NEEDS = {
+  produk:{icon:'📦',l:'Foto Produk Profesional',d:'Cahaya, latar, kesan premium'},
+  food:{icon:'🍜',l:'Food Photography',d:'Makanan lebih menggugah selera'},
+  fashion:{icon:'👗',l:'Fashion Photography',d:'Model, mockup, katalog'},
+  poster:{icon:'🏷️',l:'Poster Promosi',d:'Diskon, launching, bundling'},
+  lifestyle:{icon:'🛋️',l:'Product Lifestyle',d:'Produk dalam suasana nyata'}
+};
+const PRODUK_OPTS = [['cahaya','💡 Perbaiki pencahayaan'],['bg','🖼️ Ganti background'],['premium','💎 Lebih premium'],['props','🌿 Tambah properti pendukung'],['komposisi','📐 Rapikan komposisi'],['studio','📷 Seperti hasil studio']];
+const FOOD_OPTS = [['selera','😋 Lebih menggugah selera'],['cahaya','💡 Atur cahaya'],['komposisi','📐 Atur komposisi']];
+const FOOD_SETTINGS = {kayu:'meja kayu rustic dengan serbet kain',resto:'restoran hangat dengan bokeh lampu di belakang',gelap:'studio gelap moody (dark food photography)',terang:'studio terang dan bersih dengan latar putih/krem',piknik:'piknik outdoor dengan cahaya matahari sore',dapur:'dapur rumahan yang rapi dan autentik',warung:'warung tradisional yang bersih dengan nuansa lokal'};
+const FOOD_SETTING_L = {kayu:'Meja kayu rustic',resto:'Restoran hangat',gelap:'Studio gelap moody',terang:'Studio terang bersih',piknik:'Piknik outdoor',dapur:'Dapur rumahan',warung:'Warung tradisional'};
+const FASHION_MODES = {rapi:'Foto pakaian lebih rapi (flat lay / ghost mannequin)',mockup:'Mockup produk (hanger / manekin / dilipat)',model:'Dipakai model',katalog:'Halaman katalog (1 foto utama + detail)'};
+const MODELS = {hijab:'perempuan Indonesia berhijab, usia 20–30-an',perempuan:'perempuan Indonesia, usia 20–30-an',laki:'laki-laki Indonesia, usia 20–30-an',anak:'anak Indonesia usia 5–8 tahun',tanpawajah:'model tanpa wajah terlihat (crop dari dagu ke bawah)'};
+const MODEL_L = {hijab:'Perempuan berhijab',perempuan:'Perempuan',laki:'Laki-laki',anak:'Anak-anak',tanpawajah:'Tanpa wajah'};
+const POSTER_TYPES = {
+  diskon:{l:'Poster diskon',v:'badge diskon besar yang mencolok, angka diskon paling dominan, kesan "harga spesial"'},
+  launching:{l:'Poster launching',v:'efek spotlight/reveal pada produk, label "BARU" atau "NEW", nuansa eksklusif'},
+  bundling:{l:'Poster promo bundling',v:'beberapa produk tersusun rapi dengan tanda "+", harga paket ditonjolkan'},
+  event:{l:'Poster event',v:'tanggal, waktu, dan lokasi sangat jelas, nuansa meriah'},
+  katalog:{l:'Poster katalog',v:'tata letak grid rapi berisi beberapa varian produk dengan nama dan harga'}
+};
+const LIFE_SETTINGS = {rumah:'ruang keluarga atau dapur rumah yang nyaman',kafe:'kafe estetik dengan cahaya jendela',kantor:'meja kerja/WFH yang rapi',outdoor:'taman atau alam terbuka saat golden hour',vanity:'meja rias / kamar mandi yang bersih',travel:'suasana perjalanan (mobil, bandara, ransel)',premium:'setting premium seperti lobi hotel atau meja marmer mewah'};
+const LIFE_SETTING_L = {rumah:'Rumah / dapur',kafe:'Kafe',kantor:'Meja kerja',outdoor:'Outdoor / alam',vanity:'Meja rias',travel:'Perjalanan',premium:'Setting premium'};
+const CONCEPTS = {
+  minimalis:{icon:'⚪',l:'Minimalis Bersih',bg:'latar polos warna netral lembut (putih, abu muda, atau krem) dengan bayangan halus',mood:'bersih, rapi, modern',grade:'netral, putih bersih, kontras sedang',light:'softbox besar dari depan-samping dengan bayangan lembut'},
+  premium:{icon:'💎',l:'Premium Elegan',bg:'permukaan marmer atau batu gelap dengan aksen emas/kaca dan gradasi gelap',mood:'mewah dan eksklusif',grade:'kontras tinggi, highlight lembut, bayangan dalam',light:'pencahayaan dramatis dengan rim light di tepi produk'},
+  natural:{icon:'🌿',l:'Natural & Hangat',bg:'kayu, linen, dan dedaunan hijau dengan cahaya jendela',mood:'hangat, autentik, homemade',grade:'hangat dan earthy',light:'cahaya matahari pagi dari jendela samping'},
+  ceria:{icon:'🌈',l:'Ceria & Colorful',bg:'latar warna cerah solid atau pastel dengan bentuk geometris sederhana',mood:'fun, energik, cocok untuk anak muda',grade:'saturasi tinggi dan cerah',light:'terang merata dengan bayangan tegas'},
+  nusantara:{icon:'🇮🇩',l:'Nuansa Indonesia',bg:'motif batik halus, anyaman rotan, kain tenun, daun pisang, atau gerabah',mood:'lokal, hangat, bangga produk Indonesia',grade:'hangat dan kaya warna',light:'cahaya hangat golden hour'},
+  bold:{icon:'⚡',l:'Modern Bold',bg:'blok warna kontras di studio dengan latar solid',mood:'berani dan mencolok di feed',grade:'kontras tinggi dan tegas',light:'hard light dengan bayangan tajam'}
+};
+const IMG_PLATFORMS = {
+  'ig-feed':{l:'Instagram Feed',r:'4:5'},'ig-story':{l:'Instagram Story / Reels',r:'9:16'},'tiktok':{l:'TikTok',r:'9:16'},
+  'facebook':{l:'Facebook',r:'1:1'},'wa-status':{l:'Status WhatsApp',r:'9:16'},'marketplace':{l:'Shopee / Tokopedia',r:'1:1'},'banner':{l:'Banner / YouTube / Website',r:'16:9'}
+};
+const RATIOS = {'1:1':{px:'1080×1080 px',v:1},'4:5':{px:'1080×1350 px',v:.8},'9:16':{px:'1080×1920 px',v:.5625},'16:9':{px:'1920×1080 px',v:1.7778}};
+
+function promptFoto(s, A){
+  const C=CATS[s.jenis], c=C.id, K=CONCEPTS[s.konsep], R=RATIOS[s.rasio], PL=IMG_PLATFORMS[s.platform];
+  const has = !!A, nama = s.nama || `${c.subj} saya`;
+  const desc = s.desc ? ` (${s.desc})` : '';
+  const warna = s.warnaAuto ? `pilih palet yang selaras dengan warna produk dan konsep "${K.l}"` : `gunakan ${colorName(s.warna).id} (${s.warna}) sebagai warna dominan latar/aksen, tetap harmonis dengan warna produk`;
+  const L = {}; // 10 bagian
+  let task, allowed = 'pencahayaan, latar (background), komposisi, bayangan, kebersihan & ketajaman visual, serta properti pendukung';
+  const extra = [];
+
+  L.subj = `${nama}${desc}, kategori ${C.l.toLowerCase()}. ${has ? 'Gunakan produk dari foto yang saya lampirkan sebagai satu-satunya subjek utama.' : `Tampilkan satu ${c.subj} sebagai subjek utama, terlihat jelas dan tajam.`}`;
+  L.angle = c.angle;
+  L.texture = c.texture;
+  L.grade = `${K.grade}; ${c.grade}`;
+
+  if(s.need==='produk'){
+    const o=s.opts;
+    task = has ? 'Edit foto produk yang saya lampirkan menjadi foto produk berkualitas studio profesional' : 'Buatkan foto produk berkualitas studio profesional';
+    L.ctx = o.bg || !has ? `Ganti latar menjadi ${K.bg}. Permukaan: ${c.surf}.` : 'Pertahankan latar asli, cukup dirapikan dan dibersihkan dari benda yang mengganggu.';
+    L.visual = `Konsep "${K.l}": ${K.mood}.${o.premium?' Beri kesan premium dan mahal: permukaan bersih, refleksi halus, bayangan lembut yang realistis.':''}${o.studio?' Kualitas seperti foto studio profesional dengan kamera full-frame.':''} Warna: ${warna}.`;
+    L.komp = o.komposisi ? 'Produk di titik fokus (tengah atau rule of thirds), garis horizon lurus, ruang kosong (negative space) secukupnya untuk teks promosi.' : 'Pertahankan komposisi asli, cukup diluruskan dan dirapikan.';
+    if(o.props) L.komp += ` Tambahkan properti pendukung secukupnya: ${c.props}. Properti tidak boleh menutupi produk atau lebih menonjol dari produk.`;
+    L.light = o.cahaya ? `${K.light}; ${c.light}. Exposure seimbang, tidak ada bagian yang terlalu gelap atau gosong.` : 'Pertahankan arah cahaya asli, hanya seimbangkan exposure secara halus.';
+  }
+  else if(s.need==='food'){
+    const f=s.food;
+    task = has ? 'Edit foto makanan yang saya lampirkan menjadi food photography profesional' : 'Buatkan food photography profesional';
+    L.ctx = `Setting: ${FOOD_SETTINGS[f.setting]}. Permukaan & properti: ${c.surf}; ${c.props}.`;
+    L.visual = `Konsep "${K.l}": ${K.mood}.${f.selera?' Tampilan menggugah selera: warna makanan segar dan cerah, saus/kuah mengilap, uap tipis jika makanan hangat, garnish segar secukupnya.':''} Warna: ${warna}.`;
+    L.komp = f.komposisi ? 'Hidangan utama jadi pusat perhatian, susunan properti seimbang (pola segitiga), ruang kosong untuk teks.' : 'Pertahankan susunan asli, rapikan bagian yang berantakan.';
+    L.light = f.cahaya ? `Cahaya samping lembut dari arah jendela (side/back light) untuk menonjolkan tekstur dan uap; ${K.light}.` : 'Pertahankan cahaya asli, seimbangkan exposure.';
+    extra.push('Tetap jujur dengan produk yang dijual: jangan menambah, mengganti, atau memperbanyak lauk/isian dan jangan mengubah ukuran porsi.');
+    if(s.jenis!=='makanan' && s.jenis!=='minuman') extra.push(`Catatan: jenis produk tercatat "${C.l}". Jika produknya makanan/minuman, sesuaikan.`);
+  }
+  else if(s.need==='fashion'){
+    const fm=s.fashion;
+    const modeTxt = {
+      rapi:'Rapikan pakaian tanpa kusut dan tampilkan dengan gaya flat lay rapi atau ghost mannequin (efek seperti dipakai tanpa manekin terlihat).',
+      mockup:'Buat mockup produk: tampilkan pakaian di hanger kayu, manekin, atau dilipat rapi di rak butik.',
+      model:`Kenakan pakaian ini pada model ${MODELS[fm.model]}, pose natural dan ekspresi ramah, ukuran pakaian pas di badan.`,
+      katalog:'Susun sebagai satu halaman katalog: 1 foto utama + 2–3 close-up detail (tekstur kain, kancing/jahitan, tampak belakang) dalam tata letak grid yang rapi.'
+    }[fm.mode];
+    task = has ? `Edit foto produk fashion yang saya lampirkan. ${modeTxt}` : `Buatkan foto produk fashion profesional. ${modeTxt}`;
+    L.ctx = `Latar: ${K.bg}${fm.mode==='model'?', atau lokasi yang cocok dengan gaya pakaian':''}.`;
+    L.visual = `Konsep "${K.l}": ${K.mood}. Warna: ${warna}.`;
+    L.komp = fm.mode==='model' ? 'Full body atau 3/4 body, pakaian terlihat utuh dari kerah sampai bawah, model tidak menutupi detail penting.' : fm.mode==='katalog' ? 'Grid rapi dengan jarak konsisten, foto utama paling besar.' : 'Pakaian terlihat utuh, simetris, dan rapi di tengah frame.';
+    L.light = `${c.light}; ${K.light}.`;
+    if(fm.mode==='model') extra.push('Pastikan proporsi tubuh, wajah, dan tangan natural (5 jari, tidak ada anggota tubuh aneh).');
+  }
+  else if(s.need==='poster'){
+    const p=s.poster, T=POSTER_TYPES[p.tipe];
+    task = has ? `Buatkan ${T.l.toLowerCase()} untuk media sosial menggunakan foto produk yang saya lampirkan sebagai visual utama (produk tidak boleh diubah)` : `Buatkan ${T.l.toLowerCase()} untuk media sosial`;
+    L.ctx = `Latar desain: ${K.bg}. Elemen khas: ${T.v}.`;
+    L.visual = `Desain grafis poster dengan foto produk fotorealistis. Konsep "${K.l}": ${K.mood}. Warna: ${warna}. Tipografi tebal dan mudah dibaca di layar HP.`;
+    L.komp = 'Hierarki jelas: (1) judul paling besar, (2) foto produk, (3) harga/promo, (4) sub-teks & periode, (5) CTA dan kontak di bawah. Beri margin aman 5% di semua sisi, teks tidak menutupi produk.';
+    L.light = `Produk diterangi ${K.light}, menyatu natural dengan latar desain.`;
+    L.angle = 'frontal (eye-level) agar produk dan label terlihat jelas';
+    const line = (lbl, v, fb) => v ? `- ${lbl}: "${v}"` : (fb ? `- ${lbl}: ${fb}` : null);
+    const tx = [
+      line('Judul utama', p.judul, '(buatkan yang singkat dan menarik, maks 4 kata)'),
+      line('Sub-teks', p.sub, '(buatkan 1 kalimat pendek yang mendukung judul)'),
+      line('Harga / promo', p.harga, null),
+      line('Periode', p.periode, null),
+      line('Ajakan (CTA)', p.cta, '(buatkan, maks 4 kata)'),
+      line('Kontak / akun', p.kontak, null)
+    ].filter(Boolean).join('\n');
+    extra.push(`TEKS DI POSTER — tulis persis seperti di dalam tanda kutip, ejaan jangan diubah, bahasa Indonesia:\n${tx}\nJangan menambahkan teks lain selain yang di atas.`);
+  }
+  else { // lifestyle
+    const lf=s.life;
+    task = has ? 'Edit foto produk yang saya lampirkan menjadi foto product lifestyle, yaitu produk tampil dalam suasana penggunaan sehari-hari' : 'Buatkan foto product lifestyle, yaitu produk tampil dalam suasana penggunaan sehari-hari';
+    L.ctx = `Setting: ${LIFE_SETTINGS[lf.setting]}. Properti pendukung yang relevan: ${c.props}.`;
+    L.visual = `Konsep "${K.l}": ${K.mood}. Suasana natural, tidak seperti iklan kaku. Warna: ${warna}.`;
+    L.komp = `Produk tetap jadi fokus utama dan paling tajam, latar sedikit blur (depth of field).${lf.tangan?' Produk dipegang tangan dengan jari natural (5 jari, proporsi wajar).':''}${lf.orang?' Ada orang yang sedang memakai/menikmati produk; wajah tidak perlu terlihat jelas, fokus tetap pada produk.':''}`;
+    L.light = `Cahaya alami sesuai setting; ${K.light}.`;
+    L.angle = 'eye-level natural seperti foto candid, atau over-the-shoulder';
+  }
+
+  L.out = `Rasio ${s.rasio} (${R.px}) untuk ${PL.l}. Satu gambar${s.need==='poster'?' desain poster':' fotorealistis'}, resolusi tinggi, tanpa watermark, tanpa bingkai.`;
+
+  // Analisis foto lokal → instruksi spesifik
+  const notes = [];
+  if(has){
+    if(A.brightness < 90) notes.push(`Foto asli tampak gelap (kecerahan ${A.brightness}/255): cerahkan secara natural, jangan sampai warna produk pudar.`);
+    else if(A.brightness > 200) notes.push(`Foto asli terlalu terang (kecerahan ${A.brightness}/255): turunkan highlight agar detail produk kembali terlihat.`);
+    if(A.contrast < 38) notes.push('Kontras foto datar: tambahkan kedalaman dengan bayangan lembut dan highlight.');
+    if(A.bgBusy && !(s.need==='produk' && !s.opts.bg)) notes.push('Latar asli ramai/berantakan: bersihkan atau ganti sesuai arahan di atas.');
+    if(A.minSide < 800) notes.push(`Resolusi foto asli kecil (${A.w}×${A.h}): pertajam detail tanpa mengubah bentuk produk.`);
+    const fr = A.w/A.h, tr = R.v;
+    if(Math.abs(fr-tr)/tr > 0.12) notes.push(`Rasio foto asli ±${A.ratioLabel}, target ${s.rasio}: perluas latar secara natural (outpainting) ${fr>tr?'di bagian atas dan bawah':'di sisi kiri dan kanan'}. Jangan memotong atau meregangkan produk.`);
+    if(A.saturation < 0.12) notes.push('Warna foto asli pucat: tingkatkan kesegaran warna secara halus, warna produk harus tetap akurat.');
+  }
+
+  const prodColors = has && A.productColors.length ? A.productColors.map(h=>`${colorName(h).id} ${h}`).join(', ') : null;
+  const keep = has ? `10. WAJIB DIPERTAHANKAN (JANGAN DIUBAH)
+- Bentuk, ukuran, dan proporsi produk
+- Logo, merek, dan semua tulisan di produk/kemasan (ejaan harus persis)
+- Warna asli produk${prodColors?` (perkiraan dari foto: ${prodColors})`:''}
+- Kemasan, label, tutup, dan material
+- Detail penting: ${c.detail}
+Yang BOLEH diubah: ${allowed}.
+Jangan menambahkan logo, klaim, atau tulisan baru pada produk.` : `10. KONSISTENSI PRODUK
+- Tampilkan produk sesuai nama dan deskripsi di atas, satu varian saja.
+- Jangan menambahkan merek/logo lain atau tulisan acak pada produk.
+- Detail penting yang harus terlihat jelas: ${c.detail}.`;
+
+  return `${task.replace(/[.\s]+$/,'')}.
+
+1. SUBJEK: ${L.subj}
+2. KONTEKS & LATAR: ${L.ctx}
+3. ARAH VISUAL: ${L.visual}
+4. KOMPOSISI: ${L.komp}
+5. PENCAHAYAAN: ${L.light}
+6. SUDUT KAMERA: ${L.angle}.
+7. COLOR GRADING: ${L.grade}.
+8. TEKSTUR & DETAIL: ${L.texture}; fokus tajam pada produk.
+9. FORMAT OUTPUT: ${L.out}
+${keep}
+${extra.length?'\n'+extra.join('\n\n')+'\n':''}${notes.length?`\nCATATAN DARI FOTO ASLI (hasil cek otomatis sederhana):\n${notes.map(n=>'- '+n).join('\n')}\n`:''}
+HINDARI: produk berubah bentuk atau melengkung, logo blur atau salah eja, warna produk berubah, tangan/jari aneh, teks acak, efek plastik berlebihan.
+Jika ada instruksi yang bertentangan, utamakan poin 10.${has?'':'\n\n(Tips: hasil jauh lebih akurat jika kamu melampirkan foto produk asli.)'}`;
+}
+
+/* =========================================================
+   DATA: VIDEO STUDIO
+   ========================================================= */
+const VTYPES = {
+  promosi:{icon:'📣',l:'Promosi Produk',d:'Kenalkan & jual produk',pool:['reveal','detail','use','benefit','hero']},
+  cinematic:{icon:'🎞️',l:'Cinematic Produk',d:'Dramatis ala iklan TV',pool:['darkreveal','macro','orbit','element','hero']},
+  makanan:{icon:'🍜',l:'Video Makanan',d:'Bikin lapar penonton',pool:['ingredients','cooking','macro','bite','hero']},
+  fashion:{icon:'👗',l:'Video Fashion',d:'Outfit bergerak hidup',pool:['fabric','walk','twirl','styling','hero']},
+  story:{icon:'📖',l:'Storytelling Bisnis',d:'Cerita di balik usaha',pool:['origin','process','customer','hero','cta']},
+  iklan:{icon:'⚡',l:'Iklan Pendek',d:'Masalah → solusi, cepat',pool:['problem','solution','use','proof','hero']},
+  diskon:{icon:'🏷️',l:'Promo Diskon',d:'Meriah & ada urgensi',pool:['burst','lineup','use','urgency','hero']},
+  foto:{icon:'🖼️',l:'Video dari Foto Produk',d:'Foto diam jadi bergerak',pool:['pushin','lightsweep','element','hero']}
+};
+/* {P}=nama produk, {subj},{surf},{props},{motion} dari kategori, {aud}=audiens */
+const SCENES = {
+  reveal:{t:'Hook: produk muncul',id:{v:'{P} muncul di tengah frame di atas {surf}, langsung jadi pusat perhatian',cam:'push-in pelan dari medium shot ke close-up',mot:'{motion}',tr:'cut cepat',ov:'Hook besar: pertanyaan yang relate dengan masalah {aud}',vo:'Lagi cari yang beneran beda? Kenalin, {P}.'},en:{v:'{P} appears center frame on {surf}, instantly the focal point',cam:'slow push-in from medium shot to close-up',mot:'{motion}'}},
+  detail:{t:'Detail & keunggulan',id:{v:'close-up detail {P}: tekstur, material, dan logo terlihat tajam',cam:'macro slider bergerak pelan dari kiri ke kanan',mot:'highlight cahaya menyapu permukaan produk',tr:'match cut ke adegan pemakaian',ov:'1 keunggulan utama (maks 5 kata)',vo:'Detailnya rapi, kualitasnya kerasa.'},en:{v:'close-up of {P} showing texture, material and logo in sharp detail',cam:'slow macro slider move from left to right',mot:'a highlight of light sweeping across the product surface'}},
+  use:{t:'Produk dipakai',id:{v:'tangan {aud} mengambil dan memakai/menikmati {P} secara natural di suasana sehari-hari',cam:'medium shot handheld yang stabil',mot:'gerakan tangan natural, produk tetap terlihat jelas',tr:'cut ke reaksi',ov:'Cara pakai / momen pakai',vo:'Praktis, tinggal pakai.'},en:{v:'hands of {aud} picking up and using {P} naturally in an everyday setting',cam:'stable handheld medium shot',mot:'natural hand movement, product always clearly visible'}},
+  benefit:{t:'Manfaat & hasil',id:{v:'ekspresi puas orang yang memakai {P}, suasana hangat',cam:'close-up wajah lalu rack focus ke produk',mot:'senyum natural, produk di depan',tr:'dissolve halus',ov:'Manfaat utama dalam 3–5 kata',vo:'Rasanya pas, bikin balik lagi.'},en:{v:'a satisfied person enjoying {P}, warm atmosphere',cam:'close-up on the face, then rack focus to the product',mot:'natural smile, product in the foreground'}},
+  hero:{t:'Hero shot + CTA',id:{v:'hero shot {P} di atas {surf} dengan ruang kosong untuk teks CTA',cam:'slow dolly out lalu berhenti menjadi frame statis',mot:'produk diam, latar sedikit bokeh, kilau cahaya halus',tr:'akhir video',ov:'CTA + nama bisnis/logo',vo:'{P}. Pesan sekarang!'},en:{v:'hero shot of {P} on {surf} with clean negative space for a call-to-action',cam:'slow dolly out settling into a still frame',mot:'product still, softly blurred background, subtle light shimmer'}},
+  darkreveal:{t:'Pembuka dramatis',id:{v:'ruang gelap, seberkas cahaya perlahan memunculkan siluet {P}',cam:'wide shot statis lalu push-in sangat pelan',mot:'garis cahaya menyapu dari kiri ke kanan memunculkan bentuk produk',tr:'fade dari hitam',ov:'(tanpa teks, biarkan visual bicara)',vo:''},en:{v:'dark room, a single beam of light slowly reveals the silhouette of {P}',cam:'static wide shot, then a very slow push-in',mot:'a streak of light sweeps left to right revealing the product shape'}},
+  macro:{t:'Makro detail',id:{v:'extreme close-up detail {P}',cam:'lensa makro, tracking sangat pelan',mot:'{motion}',tr:'cut',ov:'Kata kunci kualitas (maks 3 kata)',vo:''},en:{v:'extreme macro close-up of {P} details',cam:'macro lens, very slow tracking',mot:'{motion}'}},
+  orbit:{t:'Orbit produk',id:{v:'{P} berdiri di atas turntable di {surf}',cam:'orbit 180° yang halus mengelilingi produk',mot:'produk diam, refleksi cahaya berpindah di permukaan',tr:'whip pan',ov:'Nama produk',vo:''},en:{v:'{P} standing on a turntable on {surf}',cam:'smooth 180-degree orbit around the product',mot:'product still while reflections glide across its surface'}},
+  element:{t:'Momen elemen',id:{v:'{P} dikelilingi elemen khas kategorinya ({props})',cam:'close-up dengan efek slow motion',mot:'{motion}',tr:'cut ke hero',ov:'Rasa/sensasi dalam 2–3 kata',vo:''},en:{v:'{P} surrounded by signature elements ({props})',cam:'close-up in slow motion',mot:'{motion}'}},
+  ingredients:{t:'Bahan segar',id:{v:'bahan-bahan segar untuk {P} jatuh perlahan ke atas {surf}',cam:'top-down shot statis',mot:'bahan berjatuhan slow motion lalu tersusun rapi',tr:'cut ke proses masak',ov:'Bahan pilihan / tanpa pengawet (jika benar)',vo:'Dari bahan segar pilihan.'},en:{v:'fresh ingredients for {P} falling slowly onto {surf}',cam:'static top-down shot',mot:'ingredients dropping in slow motion and landing neatly'}},
+  cooking:{t:'Proses menyajikan',id:{v:'tangan menata dan menyajikan {P}, saus dituang',cam:'close-up 45° mengikuti gerakan tangan',mot:'{motion}',tr:'match cut',ov:'Dibuat fresh setiap hari',vo:'Dibuat fresh tiap hari.'},en:{v:'hands plating and serving {P}, sauce being poured',cam:'45-degree close-up following the hands',mot:'{motion}'}},
+  bite:{t:'Suapan pertama',id:{v:'garpu/tangan mengangkat sebagian {P}, tekstur terlihat jelas',cam:'close-up dengan fokus tajam pada makanan',mot:'potongan terangkat pelan, saus/keju menjuntai, uap naik',tr:'cut ke hero',ov:'Reaksi: "Enak banget!"',vo:'Sekali coba, pasti nagih.'},en:{v:'a fork lifting a bite of {P}, texture clearly visible',cam:'close-up with sharp focus on the food',mot:'the bite lifts slowly, sauce stretching, steam rising'}},
+  fabric:{t:'Detail kain',id:{v:'close-up tekstur kain {P}',cam:'makro bergerak pelan mengikuti serat kain',mot:'kain bergerak lembut tertiup angin',tr:'cut ke model',ov:'Bahan (contoh: katun adem)',vo:'Bahannya adem dan jatuh.'},en:{v:'macro close-up of the fabric texture of {P}',cam:'slow macro move along the fabric weave',mot:'fabric moving softly in a gentle breeze'}},
+  walk:{t:'Model berjalan',id:{v:'model memakai {P} berjalan percaya diri ke arah kamera',cam:'tracking shot mundur di depan model',mot:'langkah natural, kain bergerak mengikuti langkah',tr:'cut',ov:'Nama koleksi / varian',vo:''},en:{v:'a model wearing {P} walking confidently toward the camera',cam:'backward tracking shot in front of the model',mot:'natural steps, fabric moving with each stride'}},
+  twirl:{t:'Gerakan outfit',id:{v:'model berputar pelan memperlihatkan potongan {P}',cam:'medium shot dengan slow motion',mot:'kain berkibar dan mengalir saat berputar',tr:'cut ke detail',ov:'Pilihan warna / ukuran',vo:''},en:{v:'the model turning slowly to show the cut of {P}',cam:'medium shot in slow motion',mot:'fabric flaring and flowing during the turn'}},
+  styling:{t:'Detail styling',id:{v:'close-up detail {P}: kancing, jahitan, dan padu-padan aksesori',cam:'serangkaian close-up singkat',mot:'tangan merapikan kerah/lengan',tr:'cut ke hero',ov:'Tips padu-padan',vo:'Gampang dipadu-padankan.'},en:{v:'close-up details of {P}: buttons, stitching and accessory pairing',cam:'a series of short close-ups',mot:'hands adjusting the collar and sleeves'}},
+  origin:{t:'Awal cerita',id:{v:'pagi hari, pemilik usaha menyiapkan tempat usahanya dengan tekun',cam:'wide shot gaya dokumenter, handheld lembut',mot:'tangan membuka pintu/menata meja kerja, cahaya pagi masuk',tr:'dissolve',ov:'"Semua berawal dari dapur kecil…" (sesuaikan)',vo:'Semua berawal dari mimpi sederhana.'},en:{v:'early morning, the business owner preparing their workspace with care',cam:'documentary-style wide shot, gentle handheld',mot:'hands opening the door and arranging the workbench as morning light pours in'}},
+  process:{t:'Proses pembuatan',id:{v:'tangan membuat {P} dengan teliti, langkah demi langkah',cam:'close-up tangan, lalu medium shot',mot:'gerakan kerja yang terampil dan tenang',tr:'match cut ke pelanggan',ov:'Dibuat dengan tangan, penuh perhatian',vo:'Kami buat dengan teliti, satu per satu.'},en:{v:'hands carefully making {P}, step by step',cam:'close-up of the hands, then a medium shot',mot:'skilled, calm working movements'}},
+  customer:{t:'Momen pelanggan',id:{v:'pelanggan ({aud}) menerima dan mencoba {P}, tersenyum tulus',cam:'medium close-up, cahaya hangat',mot:'membuka kemasan, lalu tersenyum',tr:'dissolve',ov:'Kutipan testimoni singkat (pakai yang asli)',vo:'Senyum mereka alasan kami terus berkarya.'},en:{v:'a customer ({aud}) receiving and trying {P}, smiling genuinely',cam:'medium close-up with warm light',mot:'opening the package, then a sincere smile'}},
+  cta:{t:'Penutup & ajakan',id:{v:'pemilik usaha menyodorkan {P} ke arah kamera',cam:'medium shot statis, latar tempat usaha',mot:'gerakan menyodorkan produk yang ramah',tr:'akhir video',ov:'CTA + nama bisnis + kontak',vo:'Yuk, cobain {P} sekarang.'},en:{v:'the owner presenting {P} toward the camera',cam:'static medium shot with the shop in the background',mot:'a friendly gesture handing the product forward'}},
+  problem:{t:'Masalah yang relate',id:{v:'{aud} mengalami masalah sehari-hari yang bisa diselesaikan {P}, ekspresi kesal',cam:'medium shot, warna sedikit redup',mot:'gestur frustrasi yang jelas tapi ringan',tr:'cut tajam',ov:'"Pernah ngalamin ini?"',vo:'Pernah ngalamin ini?'},en:{v:'{aud} facing an everyday problem that {P} solves, looking frustrated',cam:'medium shot with slightly muted colors',mot:'clear but light-hearted frustrated gesture'}},
+  solution:{t:'Solusi datang',id:{v:'{P} masuk ke frame sebagai solusi, warna berubah jadi cerah',cam:'push-in cepat ke produk',mot:'produk muncul dari samping, suasana langsung cerah',tr:'cut',ov:'"Tenang, ada {P}"',vo:'Tenang, ada {P}.'},en:{v:'{P} enters the frame as the solution, colors turning bright and vivid',cam:'quick push-in on the product',mot:'product slides in from the side, mood instantly brightens'}},
+  proof:{t:'Bukti sosial',id:{v:'tumpukan paket pesanan {P} siap kirim, atau beberapa pelanggan memakai produk',cam:'slow pan menyusuri paket',mot:'tangan menempel label pengiriman',tr:'cut ke hero',ov:'Angka nyata: "1.000+ terjual" (pakai data asli)',vo:'Sudah banyak yang buktiin.'},en:{v:'stacks of packed {P} orders ready to ship',cam:'slow pan along the parcels',mot:'hands attaching shipping labels'}},
+  burst:{t:'Pembuka promo meriah',id:{v:'{P} di tengah frame dengan pita dan konfeti meriah',cam:'zoom-in cepat dengan energi tinggi',mot:'konfeti meledak dan jatuh pelan di sekitar produk',tr:'whip pan',ov:'DISKON xx% (tambahkan di editor)',vo:'Promo spesial dimulai!'},en:{v:'{P} center frame with festive ribbons and confetti',cam:'energetic quick zoom-in',mot:'confetti bursting and drifting down around the product'}},
+  lineup:{t:'Pilihan varian',id:{v:'beberapa varian {P} meluncur masuk dan berbaris rapi',cam:'side tracking shot',mot:'produk bergeser masuk satu per satu',tr:'cut',ov:'Harga paket / bundling',vo:'Banyak pilihan, harga spesial.'},en:{v:'several variants of {P} sliding in and lining up neatly',cam:'side tracking shot',mot:'products sliding in one by one'}},
+  urgency:{t:'Waktu terbatas',id:{v:'{P} di samping jam pasir yang pasirnya hampir habis',cam:'close-up dengan cut cepat',mot:'pasir mengalir, kilau cahaya pada produk',tr:'cut ke hero',ov:'Berlaku sampai [tanggal]',vo:'Waktunya terbatas, jangan sampai kehabisan.'},en:{v:'{P} next to an hourglass with sand almost running out',cam:'close-up with quick cuts',mot:'sand flowing, light glinting on the product'}},
+  pushin:{t:'Foto jadi hidup',id:{v:'mulai persis dari foto produk yang diunggah sebagai frame pertama',cam:'push-in sangat pelan dengan efek parallax halus',mot:'latar bergerak sangat halus, produk tetap stabil',tr:'lanjut tanpa cut',ov:'Nama produk',vo:''},en:{v:'start exactly from the uploaded product photo as the first frame',cam:'very slow push-in with subtle parallax',mot:'background moves very subtly while the product stays perfectly stable'}},
+  lightsweep:{t:'Sapuan cahaya',id:{v:'{P} dari foto referensi, latar tetap seperti aslinya',cam:'kamera hampir diam',mot:'sapuan cahaya lembut melintasi permukaan produk',tr:'cut',ov:'Keunggulan utama',vo:''},en:{v:'{P} from the reference photo, background kept as original',cam:'almost static camera',mot:'a soft light sweep gliding across the product surface'}}
+};
+const VSTYLES = {
+  cinematic:{l:'🎞️ Cinematic',id:{light:'pencahayaan dramatis low-key dengan rim light',grade:'color grading ala film, kontras lembut, sedikit grain',lens:'lensa 85mm, depth of field tipis',mood:'dramatis dan premium'},en:{light:'dramatic low-key lighting with rim light',grade:'filmic color grading, soft contrast, subtle film grain',lens:'shot on an 85mm lens, shallow depth of field',mood:'dramatic and premium'}},
+  commercial:{l:'📺 Commercial',id:{light:'pencahayaan studio terang dan bersih (high-key)',grade:'warna cerah, tajam, dan vibrant',lens:'lensa 50mm, fokus tajam',mood:'segar, meyakinkan, siap jual'},en:{light:'bright, clean high-key studio lighting',grade:'crisp, vibrant colors',lens:'50mm lens, tack-sharp focus',mood:'fresh, convincing commercial'}},
+  lifestyle:{l:'🌤️ Lifestyle',id:{light:'cahaya alami siang hari',grade:'warna natural dan hangat',lens:'lensa 35mm, nuansa handheld',mood:'santai, autentik, dekat dengan keseharian'},en:{light:'natural daylight',grade:'natural, warm colors',lens:'35mm lens, light handheld feel',mood:'relaxed, authentic everyday life'}},
+  storytelling:{l:'📖 Storytelling',id:{light:'cahaya hangat golden hour',grade:'hangat, emosional, sedikit desaturasi',lens:'lensa 35–50mm gaya dokumenter',mood:'emosional dan menyentuh'},en:{light:'warm golden-hour light',grade:'warm, emotional, slightly desaturated',lens:'35–50mm documentary-style lens',mood:'emotional and heartfelt'}}
+};
+const DURASI = {'8':{l:'8 dtk',n:1},'16':{l:'16 dtk',n:2},'24':{l:'24 dtk',n:3},'32':{l:'32 dtk',n:4},'48':{l:'48 dtk',n:6}};
+const AUDIO = {musik:'Musik latar saja',ambient:'Suara asli / ASMR',vo:'Voice over Bahasa Indonesia',diam:'Tanpa suara (tambah musik sendiri)'};
+const VPLATFORM_CTA = {'TikTok':'Klik keranjang kuning / komen "MAU"','Instagram Reels':'DM sekarang / cek link di bio','Facebook':'Kirim pesan sekarang','WhatsApp Status':'Balas status ini untuk order','YouTube Shorts':'Cek link di deskripsi','Shopee / Tokopedia':'Checkout sekarang di toko kami'};
+
+function pickScenes(pool, n){
+  if(n===1) return [pool[0]];
+  if(n<=pool.length){
+    const out=[pool[0]]; const mid=pool.slice(1,-1); const need=n-2;
+    for(let i=0;i<need;i++) out.push(mid[Math.round(i*(mid.length-1)/Math.max(1,need-1))] ?? mid[i]);
+    out.push(pool[pool.length-1]);
+    return out;
+  }
+  const out=[...pool.slice(0,-1)]; const extra=['detail','use','macro','orbit','element'];
+  let i=0; while(out.length<n-1){ const k=extra[i%extra.length]; if(!out.includes(k)||i>extra.length) out.push(k); i++; }
+  out.push(pool[pool.length-1]); return out;
+}
+function fill(str, map){ return String(str).replace(/\{(\w+)\}/g, (_,k)=> map[k] ?? ''); }
+
+function buildVideo(s, A){
+  const T=VTYPES[s.type], C=CATS[s.jenis], ST=VSTYLES[s.gaya], n=DURASI[s.durasi].n, en=s.lang==='en';
+  const P = s.nama || (en?'the product':'produk ini');
+  const aud = s.audiens || (en?'young Indonesian customers':'pelanggan muda Indonesia');
+  const keys = pickScenes(T.pool, n);
+  const orient = {'9:16':en?'Vertical 9:16':'Video vertikal 9:16','16:9':en?'Horizontal 16:9':'Video horizontal 16:9','1:1':en?'Square 1:1':'Video persegi 1:1'}[s.rasio];
+  const colors = A && A.productColors.length ? A.productColors.map(h=>`${en?colorName(h).en:colorName(h).id} ${h}`).join(', ') : null;
+  const hasPhoto = !!A;
+  const mapID = {P, aud, subj:C.id.subj, surf:C.id.surf, props:C.id.props, motion:C.id.motion};
+  const mapEN = {P, aud, subj:C.en.subj, surf:C.en.surf, props:C.en.props, motion:C.en.motion};
+  const cta = VPLATFORM_CTA[s.platform] || 'Order sekarang';
+
+  const scenes = keys.map((k,i)=>{
+    const sc=SCENES[k]; const t0=i*8, t1=t0+8;
+    const d = {
+      key:k, n:i+1, title:sc.t, time:`${t0}–${t1} dtk`,
+      visual: fill(sc.id.v,mapID), cam: fill(sc.id.cam,mapID), mot: fill(sc.id.mot,mapID),
+      light: `${ST.id.light}`, mood: ST.id.mood, tr: i===n-1 ? 'akhir video' : sc.id.tr,
+      ov: fill(i===n-1 && k!=='hero' && k!=='cta' ? sc.id.ov+' + CTA' : sc.id.ov, mapID), vo: fill(sc.id.vo, mapID)
+    };
+    if(n===1) d.ov = 'Hook singkat di awal + CTA di akhir';
+    // audio
+    let audioID, audioEN;
+    if(s.audio==='musik'){ audioID='musik latar instrumental yang sesuai suasana, tanpa dialog'; audioEN='fitting instrumental background music, no dialogue'; }
+    else if(s.audio==='ambient'){ audioID=`suara asli/ASMR yang relevan (${C.id.sfx}), tanpa musik keras`; audioEN=`relevant natural ASMR sounds (${C.en.sfx}), no loud music`; }
+    else if(s.audio==='vo'){ const line=d.vo || (i===n-1?`${P}, pesan sekarang!`:''); audioID= line?`voice over narator Bahasa Indonesia yang ramah mengucapkan: "${line}"`:'musik latar lembut tanpa dialog'; audioEN= line?`a friendly narrator voice-over in Indonesian (Bahasa Indonesia) saying: "${line}"`:'soft background music, no dialogue'; }
+    else { audioID='tanpa suara'; audioEN='no audio'; }
+    d.audio = audioID;
+
+    const firstFrame = hasPhoto && i===0;
+    if(en){
+      d.prompt = `[Scene ${i+1}/${n} · ${t0}–${t1}s] ${orient}, ${s.gaya} product video for "${P}"${s.desc?` (${s.desc})`:''}.
+${firstFrame?'Use the uploaded product photo as the first frame. ':''}Subject: ${C.en.subj} — keep the product exactly as in the reference: same shape, logo, label text, packaging${colors?` and colors (${colors})`:' and colors'}.
+Scene: ${fill(sc.en.v,mapEN)}.
+Setting: ${C.en.surf}; props: ${C.en.props}.
+Camera: ${fill(sc.en.cam,mapEN)}.
+Motion: ${fill(sc.en.mot,mapEN)}.
+Lighting: ${ST.en.light}. Color grading: ${ST.en.grade}. ${ST.en.lens}.
+Mood: ${ST.en.mood}${s.konsep?`; key message: "${s.konsep}"`:''}. Target audience: ${aud}.
+Continuity: same product, lighting direction and color palette as the other scenes.
+Audio: ${audioEN}.
+Avoid: changing or distorted logo, morphing packaging, extra products, random on-screen text, warped hands or faces, flicker, watermark.`;
+    } else {
+      d.prompt = `[Adegan ${i+1}/${n} · ${t0}–${t1} detik] ${orient}, video produk gaya ${s.gaya} untuk "${P}"${s.desc?` (${s.desc})`:''}.
+${firstFrame?'Gunakan foto produk yang diunggah sebagai frame pertama. ':''}Subjek: ${C.id.subj} — pertahankan produk persis seperti referensi: bentuk, logo, tulisan label, kemasan${colors?`, dan warna (${colors})`:', dan warna'} sama.
+Adegan: ${d.visual}.
+Latar: ${C.id.surf}; properti: ${C.id.props}.
+Kamera: ${d.cam}.
+Gerakan: ${d.mot}.
+Pencahayaan: ${ST.id.light}. Color grading: ${ST.id.grade}. ${ST.id.lens}.
+Suasana: ${ST.id.mood}${s.konsep?`; pesan utama: "${s.konsep}"`:''}. Target penonton: ${aud}.
+Kontinuitas: produk, arah cahaya, dan palet warna sama dengan adegan lain.
+Audio: ${audioID}.
+Hindari: logo berubah atau rusak, kemasan berubah bentuk, produk tambahan, teks acak di layar, tangan/wajah aneh, kedipan (flicker), watermark.`;
+    }
+    return d;
+  });
+
+  const flowConcept = `Video ${T.l.replace(/^video\s+/i,'').toLowerCase()} ${s.durasi} detik (${n} klip × 8 detik), rasio ${s.rasio}, gaya ${ST.l.replace(/^\S+\s/,'')}, untuk ${aud} di ${s.platform}. Alur: ${scenes.map(x=>x.title.toLowerCase()).join(' → ')}.${s.konsep?` Pesan utama: ${s.konsep}.`:''}`;
+  const negative = en
+    ? 'changing or distorted logo, misspelled label text, morphing packaging, product changing color or shape, extra products, random text, warped hands, extra fingers, distorted faces, flicker, jitter, low resolution, watermark'
+    : 'logo berubah/rusak, tulisan label salah eja, kemasan berubah bentuk, warna/bentuk produk berubah, produk tambahan, teks acak, tangan aneh, jari berlebih, wajah rusak, flicker, gambar bergetar, resolusi rendah, watermark';
+  const overlays = scenes.map(x=>`Adegan ${x.n} (${x.time}): ${x.ov}`);
+  overlays.push(`CTA penutup: "${cta}"`);
+  const warn = [];
+  if(A){
+    const fr=A.w/A.h, tr=RATIOS[s.rasio].v;
+    if(Math.abs(fr-tr)/tr>0.15) warn.push(`Foto referensi kamu ${A.orient} (±${A.ratioLabel}), video ${s.rasio}. Flow bisa memotong atau menambah area. Kalau bisa, pakai foto dengan orientasi yang sama.`);
+  }
+  if(s.rasio==='1:1') warn.push('Jika pilihan 1:1 tidak tersedia di Flow, buat 9:16 lalu crop jadi persegi di CapCut.');
+  if(s.type==='foto' && !A) warn.push('Jenis "Video dari Foto Produk" paling cocok kalau kamu upload foto di langkah 1.');
+  if(s.type==='diskon') warn.push('AI video sering salah menulis angka/teks. Tambahkan teks diskon & harga di editor (CapCut/Canva), bukan di prompt.');
+  return {T, scenes, flowConcept, negative, overlays, cta, warn, n, en, hasPhoto};
+}
+
+function videoFullText(v, s){
+  const lines = [];
+  lines.push(`STORYBOARD VIDEO — ${s.nama||'Produk'}`);
+  lines.push(`\nKONSEP\n${v.flowConcept}`);
+  v.scenes.forEach(x=>{
+    lines.push(`\n— ADEGAN ${x.n}: ${x.title} (${x.time}) —`);
+    lines.push(`Visual: ${x.visual}\nKamera: ${x.cam}\nGerakan objek: ${x.mot}\nPencahayaan: ${x.light}\nSuasana: ${x.mood}\nTransisi: ${x.tr}\nTeks overlay: ${x.ov}\nAudio: ${x.audio}`);
+    lines.push(`\nPROMPT FLOW ADEGAN ${x.n}:\n${x.prompt}`);
+  });
+  lines.push(`\nNEGATIVE PROMPT / HINDARI\n${v.negative}`);
+  lines.push(`\nTEKS OVERLAY & CTA\n${v.overlays.map(o=>'- '+o).join('\n')}`);
+  lines.push(`\nCARA PAKAI DI GOOGLE FLOW\n1. Buka flow.google.com → login akun Google → buat project baru.\n2. ${v.hasPhoto?'Pilih "Frames to Video", unggah foto produk sebagai frame awal.':'Pilih "Text to Video".'}\n3. Tempel prompt adegan 1, pilih rasio ${s.rasio}, generate.\n4. Ulangi untuk adegan berikutnya, lalu gabungkan di Scenebuilder Flow atau CapCut.\n5. Tambahkan teks overlay & CTA di editor.`);
+  return lines.join('\n');
+}
+
+/* =========================================================
+   DATA: PROMPT LIBRARY
+   ========================================================= */
+const LIB_CATS = {semua:'Semua',makanan:'🍱 Foto Makanan',fashion:'👗 Foto Fashion',kecantikan:'🧴 Foto Kecantikan',kerajinan:'🧺 Foto Kerajinan',minuman:'🥤 Foto Minuman',poster:'🏷️ Poster Promosi',vcine:'🎞️ Video Cinematic',vstory:'📖 Video Storytelling',edukasi:'🎓 Konten Edukasi',promosi:'📢 Konten Promosi'};
+const TARGET_L = {image:'🖼️ ChatGPT Images',video:'🎬 Google Flow',text:'💬 ChatGPT'};
+const LIB = [
+  {id:'m1',cat:'makanan',target:'image',title:'Hero shot hidangan ala restoran',p:`Edit foto makanan yang saya lampirkan menjadi food photography profesional ala menu restoran.
+Subjek: [NAMA PRODUK], tetap jujur dengan porsi dan isian aslinya.
+Latar: meja kayu gelap dengan bokeh lampu hangat restoran di belakang.
+Komposisi: hidangan di tengah, sudut 45°, properti minimal (sendok, serbet linen, rempah).
+Pencahayaan: side light lembut dari kiri, uap tipis terlihat, saus mengilap.
+Color grading: hangat, saturasi natural yang menggugah selera.
+Format: rasio 4:5, fotorealistis, resolusi tinggi.
+Wajib dipertahankan: jenis makanan, porsi, bentuk penyajian, wadah, logo jika ada.`},
+  {id:'m2',cat:'makanan',target:'image',title:'Flat lay makanan + bahan segar',p:`Buat foto flat lay (top-down) dari [NAMA PRODUK] yang saya lampirkan.
+Susun bahan-bahan segarnya ([BAHAN UTAMA]) di sekeliling hidangan dengan pola rapi dan seimbang.
+Latar: talenan kayu/linen krem. Cahaya jendela lembut, bayangan halus.
+Sisakan ruang kosong di bagian atas untuk teks.
+Rasio 1:1 untuk feed/marketplace. Pertahankan bentuk, porsi, kemasan, dan logo produk.`},
+  {id:'m3',cat:'makanan',target:'image',title:'Close-up tekstur street food',p:`Edit foto [NAMA PRODUK] yang saya lampirkan menjadi close-up makro yang menonjolkan tekstur (renyah, lumer, berminyak alami).
+Latar: gerobak/warung tradisional yang bersih dengan bokeh.
+Cahaya hangat dari samping, kontras sedang, warna hangat.
+Rasio 9:16 untuk Story/Reels. Jangan menambah topping atau mengubah porsi.`},
+  {id:'f1',cat:'fashion',target:'image',title:'Flat lay outfit rapi tanpa kusut',p:`Edit foto pakaian [NAMA PRODUK] yang saya lampirkan menjadi flat lay profesional: pakaian rapi tanpa kusut, simetris di tengah.
+Latar: warna [WARNA LATAR] polos dengan bayangan halus. Tambah 2–3 aksesori pelengkap kecil.
+Cahaya softbox merata agar warna kain akurat. Rasio 4:5.
+Wajib dipertahankan: warna kain, motif, potongan, jahitan, kancing, dan label merek.`},
+  {id:'f2',cat:'fashion',target:'image',title:'Dipakai model berhijab, outdoor',p:`Kenakan pakaian dari foto yang saya lampirkan ([NAMA PRODUK]) pada model perempuan Indonesia berhijab usia 20-an.
+Lokasi: taman kota saat golden hour, latar bokeh. Pose natural sedang berjalan pelan, ekspresi ramah.
+Full body, pakaian terlihat utuh. Proporsi tubuh dan tangan natural.
+Rasio 4:5. Wajib dipertahankan: warna, motif, potongan, dan detail pakaian persis seperti foto.`},
+  {id:'f3',cat:'fashion',target:'image',title:'Ghost mannequin untuk marketplace',p:`Ubah foto pakaian [NAMA PRODUK] yang saya lampirkan menjadi foto ghost mannequin (efek seperti dipakai, tanpa manekin terlihat).
+Latar putih bersih #FFFFFF, bayangan lembut di bawah. Cahaya merata, warna akurat.
+Rasio 1:1, cocok untuk foto utama Shopee/Tokopedia. Jangan mengubah warna, motif, atau label.`},
+  {id:'k1',cat:'kecantikan',target:'image',title:'Podium marmer premium',p:`Edit foto produk skincare [NAMA PRODUK] yang saya lampirkan: letakkan di atas podium marmer putih dengan balok akrilik bening.
+Properti: daun hijau segar dan tetesan air. Cahaya high-key bersih dengan refleksi lembut.
+Palet warna: [WARNA LATAR] lembut. Rasio 4:5.
+Wajib dipertahankan: bentuk botol/jar, label, logo, warna kemasan, dan tutup.`},
+  {id:'k2',cat:'kecantikan',target:'image',title:'Water splash segar',p:`Edit foto [NAMA PRODUK] yang saya lampirkan: produk berdiri di permukaan air dengan percikan air segar di sekelilingnya.
+Latar gradasi biru muda ke putih. Cahaya terang, efek beku (freeze motion).
+Rasio 1:1. Label harus tetap terbaca persis, jangan mengubah kemasan.`},
+  {id:'k3',cat:'kecantikan',target:'image',title:'Swatch tekstur produk',p:`Buat foto close-up [NAMA PRODUK] yang saya lampirkan beserta swatch tekstur produknya (olesan krim/serum) di sampingnya.
+Latar akrilik bening/putih, cahaya lembut, detail tekstur tajam.
+Rasio 4:5. Pertahankan kemasan, warna, dan tulisan label persis.`},
+  {id:'c1',cat:'kerajinan',target:'image',title:'Rustic natural, buatan tangan',p:`Edit foto kerajinan [NAMA PRODUK] yang saya lampirkan menjadi foto produk bernuansa rustic natural.
+Latar: kayu tua dan kain linen, properti benang/alat kerja tangan secukupnya.
+Cahaya jendela hangat dari samping, tekstur serat alami terlihat jelas.
+Rasio 4:5. Pertahankan bentuk, motif, material, dan warna asli. Ketidaksempurnaan buatan tangan tetap terlihat.`},
+  {id:'c2',cat:'kerajinan',target:'image',title:'Dekorasi di dalam rumah',p:`Tampilkan [NAMA PRODUK] dari foto yang saya lampirkan sebagai dekorasi di ruang tamu minimalis bergaya Japandi dengan tanaman hias.
+Cahaya siang alami, suasana tenang. Produk tetap fokus utama dan berukuran proporsional.
+Rasio 4:5. Jangan mengubah bentuk, motif, atau warna produk.`},
+  {id:'c3',cat:'kerajinan',target:'image',title:'Tangan perajin sedang bekerja',p:`Buat foto lifestyle: tangan perajin sedang menyelesaikan [NAMA PRODUK] (gunakan produk dari foto yang saya lampirkan).
+Latar meja kerja kayu dengan alat-alat kerajinan. Cahaya hangat, nuansa autentik dokumenter.
+Rasio 4:5. Tangan natural (5 jari). Produk persis seperti foto asli.`},
+  {id:'d1',cat:'minuman',target:'image',title:'Kopi susu dingin berembun',p:`Edit foto minuman [NAMA PRODUK] yang saya lampirkan: gelas/botol berembun dingin dengan es batu jernih.
+Latar: meja kayu kafe, biji kopi tersebar, bokeh jendela. Backlight agar cairan terlihat bercahaya.
+Rasio 4:5. Wajib dipertahankan: bentuk gelas/botol, label, logo, dan warna minuman.`},
+  {id:'d2',cat:'minuman',target:'image',title:'Splash buah segar',p:`Edit foto [NAMA PRODUK] yang saya lampirkan: botol di tengah dengan percikan cairan dan irisan [BUAH] melayang di sekitarnya.
+Latar warna cerah solid [WARNA LATAR]. Cahaya studio terang, efek freeze motion.
+Rasio 9:16. Label harus tetap terbaca persis.`},
+  {id:'d3',cat:'minuman',target:'image',title:'Es teh pinggir jalan jadi premium',p:`Edit foto [NAMA PRODUK] yang saya lampirkan menjadi foto premium tapi tetap merakyat: gelas plastik berembun di atas meja kayu dengan latar jalanan sore yang bokeh.
+Cahaya golden hour hangat. Rasio 9:16. Pertahankan kemasan, sablon/logo cup, dan warna minuman.`},
+  {id:'p1',cat:'poster',target:'image',title:'Poster flash sale diskon',p:`Buat poster flash sale untuk Instagram rasio 4:5 menggunakan foto produk yang saya lampirkan (produk tidak boleh diubah).
+Teks (tulis persis):
+- Judul: "FLASH SALE [DISKON]"
+- Harga: "[HARGA]"
+- Periode: "[PERIODE]"
+- CTA: "Order via WhatsApp"
+Gaya: bold, warna kontras merah-kuning, badge diskon besar. Margin aman 5%, mudah dibaca di HP.`},
+  {id:'p2',cat:'poster',target:'image',title:'Poster launching produk baru',p:`Buat poster launching produk baru rasio 4:5 dengan foto produk yang saya lampirkan sebagai pusat (produk tidak boleh diubah).
+Efek spotlight dramatis, label "BARU!", latar gelap elegan.
+Teks: "[NAMA PRODUK]" sebagai judul, "Tersedia mulai [PERIODE]" sebagai sub-teks, CTA "Pre-order sekarang".
+Tipografi modern, teks persis seperti di dalam kutip.`},
+  {id:'p3',cat:'poster',target:'image',title:'Poster promo bundling',p:`Buat poster promo bundling rasio 1:1. Susun produk-produk dari foto yang saya lampirkan secara rapi dengan tanda "+" di antaranya.
+Teks: judul "PAKET HEMAT", harga paket "[HARGA]", sub-teks "Lebih hemat dibanding beli satuan", CTA "Cek di [KONTAK]".
+Gaya ceria dan bersih, harga paket paling menonjol. Produk tidak boleh diubah.`},
+  {id:'v1',cat:'vcine',target:'video',title:'Reveal dramatis dari gelap',p:`Vertical 9:16 cinematic product video of "[NAMA PRODUK]". Dark room, a single beam of light slowly sweeps from left to right revealing the product silhouette, then the full product. Very slow push-in. Dramatic low-key lighting with rim light, filmic grading, shallow depth of field. Keep the product exactly as the reference: same shape, logo, label and colors. Audio: deep cinematic whoosh and soft music. Avoid: distorted logo, morphing packaging, random text, flicker.`},
+  {id:'v2',cat:'vcine',target:'video',title:'Orbit 180° produk premium',p:`Horizontal 16:9 premium commercial shot of "[NAMA PRODUK]" on a black reflective turntable. Smooth 180-degree camera orbit, reflections gliding across the surface, subtle haze in the background. High-contrast lighting with soft highlights. Keep shape, logo, label text and colors exactly as the reference. Audio: elegant minimal music. Avoid: warped product, extra products, text, watermark.`},
+  {id:'v3',cat:'vcine',target:'video',title:'Makro tekstur slow motion',p:`Vertical 9:16 extreme macro shot of "[NAMA PRODUK]" showing texture in slow motion ([GERAKAN, contoh: steam rising / water droplets sliding / fabric moving]). Very slow tracking with a macro lens, shallow depth of field, soft side light. Keep the product exactly as the reference. Audio: ASMR-style natural sounds. Avoid: distortion, flicker, random text.`},
+  {id:'s1',cat:'vstory',target:'video',title:'Cerita pemilik usaha (pagi hari)',p:`Vertical 9:16 documentary-style video. Early morning, an Indonesian small business owner opens their [JENIS USAHA, contoh: home bakery] and starts preparing [NAMA PRODUK] with care. Gentle handheld camera, warm golden-hour light through the window, emotional and authentic mood. Friendly Indonesian voice-over saying: "Semua berawal dari mimpi sederhana." Avoid: distorted faces or hands, random text, flicker.`},
+  {id:'s2',cat:'vstory',target:'video',title:'Momen pelanggan bahagia',p:`Vertical 9:16 heartfelt video. A customer ([TARGET]) receives a package, opens it and finds [NAMA PRODUK], then smiles genuinely. Medium close-up, warm natural light, cozy home setting, slow gentle camera push-in. Keep the product exactly as the reference. Audio: soft warm acoustic music. Avoid: distorted faces, extra fingers, random text.`},
+  {id:'e1',cat:'edukasi',target:'text',title:'Carousel 7 slide tips',p:`Buatkan konten carousel Instagram 7 slide untuk [NAMA BISNIS] yang menjual [NAMA PRODUK], target [TARGET].
+Topik: tips praktis yang berhubungan dengan produk (pilih topik yang paling berguna bagi target).
+Untuk tiap slide: judul (maks 6 kata), isi (maks 25 kata), dan saran visual.
+Slide 1 = hook kuat, slide 7 = CTA simpan & follow. Tambahkan caption dan 10 hashtag.`},
+  {id:'e2',cat:'edukasi',target:'text',title:'Mitos vs fakta',p:`Buatkan 5 konten "Mitos vs Fakta" seputar [NAMA PRODUK] untuk [TARGET].
+Tiap konten: mitos yang sering dipercaya, fakta yang benar (jelaskan dengan bahasa sederhana), dan kalimat penutup yang mengarah ke produk secara halus.
+Format bisa dipakai untuk video TikTok 30 detik (sertakan naskah) atau carousel.`},
+  {id:'e3',cat:'edukasi',target:'text',title:'Naskah Reels tutorial 30 detik',p:`Tulis naskah Reels/TikTok tutorial 30 detik tentang cara memakai/menyajikan [NAMA PRODUK].
+Format tabel: detik | visual (apa yang direkam) | ucapan | teks di layar.
+Detik 0–3 harus hook kuat. Tutup dengan CTA: [CTA]. Gaya bahasa santai.`},
+  {id:'r1',cat:'promosi',target:'text',title:'Soft selling cerita pelanggan',p:`Tulis 3 caption soft selling untuk [NAMA PRODUK] dari [NAMA BISNIS] dengan gaya bercerita (cerita pelanggan/keseharian yang relate dengan [TARGET]).
+Jualan terselip natural di akhir, tanpa kesan memaksa. Sertakan CTA ringan dan 8 hashtag yang relevan.`},
+  {id:'r2',cat:'promosi',target:'text',title:'Template testimoni jadi konten',p:`Saya punya testimoni pelanggan berikut: "[TESTIMONI]".
+Ubah jadi 3 format konten: (1) caption Instagram, (2) naskah video TikTok 20 detik, (3) teks Status WhatsApp 2 baris.
+Produk: [NAMA PRODUK]. Jangan menambah klaim yang tidak ada di testimoni.`},
+  {id:'r3',cat:'promosi',target:'text',title:'Broadcast WhatsApp promo terbatas',p:`Tulis 3 versi pesan broadcast WhatsApp untuk promo [NAMA PRODUK]: [DISKON] berlaku [PERIODE].
+Syarat: maks 5 baris, terasa personal (sapa nama pelanggan dengan placeholder {nama}), tidak seperti spam, ada urgensi halus, dan ajakan langsung balas chat.
+Sertakan juga 1 versi untuk Status WhatsApp.`}
+];
+
+/* =========================================================
+   KONTEN → VISUAL / POSTER (ChatGPT Image · Gemini Nano Banana)
+   ========================================================= */
+const VISUAL_TYPES = {
+  poster:{icon:'🏷️',l:'Poster promo',v:'poster promosi dengan penawaran sebagai fokus utama, badge promo yang mencolok'},
+  edukasi:{icon:'📚',l:'Feed edukasi / tips',v:'desain feed informatif: judul besar, 3–4 poin singkat dengan ikon, mudah dibaca'},
+  cover:{icon:'🗂️',l:'Cover carousel',v:'slide pertama carousel dengan judul besar yang memancing orang geser, visual produk menarik'},
+  story:{icon:'📱',l:'Story / Status WA',v:'desain vertikal untuk Story/Status, teks di area tengah, ruang aman atas-bawah untuk tombol aplikasi'},
+  launching:{icon:'🚀',l:'Launching produk',v:'pengumuman produk baru dengan efek spotlight, label "BARU", nuansa eksklusif'},
+  testimoni:{icon:'💬',l:'Testimoni pelanggan',v:'kartu testimoni: kutipan pelanggan dalam balon teks, rating bintang, foto produk di samping'}
+};
+function promptVisual(k, v){
+  const VT=VISUAL_TYPES[v.jenis]||VISUAL_TYPES.poster, K=CONCEPTS[v.gaya]||CONCEPTS.ceria, R=RATIOS[v.rasio]||RATIOS['4:5'];
+  const name = k.bisnis || 'usaha saya';
+  const prod = k.produk || 'produk saya';
+  const line = (lbl,val,fb)=> val?`- ${lbl}: "${val}"`:`- ${lbl}: ${fb}`;
+  return `Buatkan satu gambar desain ${VT.l.toLowerCase()} untuk ${k.platform} milik ${name} yang menjual ${prod}.
+
+KONTEKS
+- Target konsumen: ${k.target || 'pelanggan umum'}
+- Tujuan: ${GOALS[k.tujuan].l}
+
+DESAIN
+- Jenis: ${VT.v}.
+- Konsep "${K.l}": latar ${K.bg}; suasana ${K.mood}; pencahayaan ${K.light}; warna ${K.grade}.
+- Tampilkan ${prod} sebagai visual utama yang terlihat jelas, menggugah, dan fotorealistis.
+- Tipografi tebal, kontras tinggi, mudah dibaca di layar HP. Hierarki jelas: judul paling besar, lalu visual produk, lalu sub-teks/CTA. Margin aman 5% di semua sisi.
+
+TEKS DI GAMBAR (bahasa Indonesia, tulis persis, ejaan jangan diubah)
+${line('Judul', v.judul, '(buatkan yang singkat dan menarik, maks 5 kata)')}
+${line('Sub-teks / CTA', v.sub, '(buatkan ajakan singkat, maks 6 kata)')}
+Jangan menambahkan teks lain selain yang di atas.
+
+FORMAT
+Rasio ${v.rasio} (${R.px}), resolusi tinggi, tanpa watermark, tanpa bingkai.
+
+Jika saya melampirkan foto produk atau logo, gunakan sebagai elemen utama tanpa mengubah bentuk, tulisan, logo, dan warnanya.
+Hindari: teks acak atau salah eja, logo merek lain, tangan/jari aneh, tampilan berantakan.`;
+}
+
+/* =========================================================
+   FOTO → DREAMINA (prompt ringkas, bahasa Inggris)
+   ========================================================= */
+const CONCEPTS_EN = {
+  minimalis:{bg:'a soft neutral seamless backdrop (white, light grey or cream) with gentle shadows',mood:'clean, tidy, modern',grade:'neutral, clean whites, medium contrast',light:'large softbox front-side lighting'},
+  premium:{bg:'dark marble or stone surface with gold and glass accents and a dark gradient',mood:'luxurious and exclusive',grade:'high contrast, soft highlights, deep shadows',light:'dramatic lighting with a rim light on the product edges'},
+  natural:{bg:'wood, linen and green leaves with window light',mood:'warm, authentic, homemade',grade:'warm earthy tones',light:'soft morning window light from the side'},
+  ceria:{bg:'a bright solid or pastel backdrop with simple geometric shapes',mood:'fun, energetic, youthful',grade:'vivid saturated colors',light:'bright even lighting with crisp shadows'},
+  nusantara:{bg:'subtle Indonesian batik patterns, rattan weaving, woven fabric, banana leaves or clay pottery',mood:'local, warm, proudly Indonesian',grade:'warm rich colors',light:'warm golden-hour light'},
+  bold:{bg:'a solid studio backdrop with contrasting color blocks',mood:'bold and eye-catching',grade:'high contrast',light:'hard light with sharp shadows'}
+};
+const FOOD_EN = {kayu:'a rustic wooden table with a linen napkin',resto:'a warm restaurant with bokeh lights behind',gelap:'a dark moody food studio',terang:'a bright clean studio with a white/cream backdrop',piknik:'an outdoor picnic in late-afternoon sun',dapur:'a tidy, authentic home kitchen',warung:'a clean traditional Indonesian warung'};
+const LIFE_EN = {rumah:'a cozy living room or home kitchen',kafe:'an aesthetic cafe with window light',kantor:'a tidy work desk',outdoor:'a park or nature at golden hour',vanity:'a clean vanity or bathroom',travel:'a travel setting (car, airport, backpack)',premium:'a premium setting such as a hotel lobby or luxury marble table'};
+const FASHION_EN = {rapi:'neat wrinkle-free flat lay or ghost-mannequin product shot',mockup:'product mockup on a wooden hanger, mannequin, or neatly folded on a boutique shelf',model:'worn by a model with a natural pose and friendly expression, full body, garment fully visible',katalog:'catalog layout: one main shot plus 2–3 close-up details (fabric, stitching, back view) in a clean grid'};
+const MODEL_EN = {hijab:'an Indonesian woman wearing a hijab, in her 20s',perempuan:'an Indonesian woman in her 20s',laki:'an Indonesian man in his 20s',anak:'an Indonesian child aged 5–8',tanpawajah:'a model cropped from the chin down (face not shown)'};
+const POSTER_EN = {diskon:'discount poster with a large eye-catching discount badge',launching:'new product launch poster with a spotlight reveal and a "BARU" label',bundling:'bundle promo poster with products arranged neatly and the bundle price highlighted',event:'event poster with date, time and location clearly visible',katalog:'catalog poster with a neat grid of product variants with names and prices'};
+
+function promptDreamina(s, A){
+  const C=CATS[s.jenis], K=CONCEPTS_EN[s.konsep], has=!!A;
+  const subj = `${s.nama?`"${s.nama}"`:'the product'}${s.desc?` (${s.desc})`:''}, a ${C.en.subj}`;
+  const color = s.warnaAuto ? '' : ` Dominant background/accent color: ${colorName(s.warna).en} ${s.warna}.`;
+  let main;
+  if(s.need==='produk'){
+    const o=s.opts;
+    main = `Professional studio product photo of ${subj}. ${o.bg||!has?`Background: ${K.bg}, on ${C.en.surf}.`:'Keep the original background, just clean it up.'}${o.props?` Props: ${C.en.props}, never covering the product.`:''} Lighting: ${K.light}${o.premium?', premium luxurious look with soft realistic shadows':''}.${o.komposisi?' Centered composition with clean negative space for text.':''}`;
+  } else if(s.need==='food'){
+    const f=s.food;
+    main = `Appetizing professional food photography of ${subj}. Setting: ${FOOD_EN[f.setting]}.${f.selera?' Fresh vivid colors, glossy sauce, light steam if hot, fresh garnish.':''} Soft side light that highlights texture. Keep the same portion and toppings as the reference.`;
+  } else if(s.need==='fashion'){
+    const fm=s.fashion;
+    main = `Professional fashion photo of ${subj}: ${FASHION_EN[fm.mode]}${fm.mode==='model'?`, worn by ${MODEL_EN[fm.model]}`:''}. Background: ${K.bg}. Accurate fabric color and texture.`;
+  } else if(s.need==='poster'){
+    const p=s.poster;
+    const t=[p.judul&&`headline "${p.judul}"`, p.sub&&`subtext "${p.sub}"`, p.harga&&`price "${p.harga}"`, p.periode&&`date "${p.periode}"`, p.cta&&`call to action "${p.cta}"`, p.kontak&&`contact "${p.kontak}"`].filter(Boolean);
+    main = `Social media ${POSTER_EN[p.tipe]} featuring ${subj} as the hero. Background: ${K.bg}. Bold, highly readable typography, clear hierarchy, 5% safe margins.${t.length?` Render this Indonesian text exactly, no other text: ${t.join(', ')}.`:' Add a short catchy Indonesian headline (max 4 words).'}`;
+  } else {
+    const lf=s.life;
+    main = `Lifestyle photo of ${subj} in ${LIFE_EN[lf.setting]}, natural candid feel, product in sharp focus with a softly blurred background.${lf.tangan?' The product is held by a hand with natural fingers.':''}${lf.orang?' A person is using or enjoying the product, face not necessarily visible.':''}`;
+  }
+  const notes=[];
+  if(has){
+    if(A.brightness<90) notes.push('brighten the dark original naturally');
+    else if(A.brightness>200) notes.push('recover detail in the overexposed original');
+    if(A.contrast<38) notes.push('add depth with soft shadows');
+    if(A.minSide<800) notes.push('sharpen details');
+  }
+  const keep = has
+    ? ` Use the uploaded photo as the reference: keep the exact product shape, logo, label text, packaging and colors${A.productColors.length?` (${A.productColors.map(h=>colorName(h).en+' '+h).join(', ')})`:''}. Only improve lighting, background, composition and quality.`
+    : '';
+  return `${main} Mood: ${K.mood}. Color grading: ${K.grade}.${color}${keep}${notes.length?` Also ${notes.join(', ')}.`:''} Aspect ratio ${s.rasio}. Photorealistic, high resolution, sharp focus on the product. Avoid: distorted product, changed or misspelled logo, extra random text, watermark, deformed hands.`;
+}
+
+function dreaminaHandoff(text){
+  if(!text.trim()) return toast('Prompt masih kosong.');
+  const copied = copyForHandoff(text);
+  const url = CONFIG.urls.dreamina;
+  const opened = openTab(url);
+  const rec = IMG.foto;
+  openModal('🎨 Langkah di Dreamina', `
+    ${opened?'':'<div class="warn-box" style="margin:0 0 .9rem">Tab baru diblokir browser. Klik "Buka Dreamina" di bawah.</div>'}
+    <div class="g-step"><div class="g-num ok">✓</div><div><div class="g-title">Prompt ${copied?'sudah disalin':'siap disalin'}</div><div class="g-desc">${copied?'Tinggal tempel di Dreamina.':'Klik "Salin Prompt" di bawah.'}</div></div></div>
+    <div class="g-step"><div class="g-num">2</div><div><div class="g-title">Login Dreamina</div><div class="g-desc">Masuk dengan akun CapCut, TikTok, atau Google. Halaman <strong>AI Image Generator</strong> sudah dibuka.</div></div></div>
+    <div class="g-step"><div class="g-num">3</div><div><div class="g-title">Upload foto produk sebagai referensi</div><div class="g-desc">${rec?`Klik ikon upload/gambar di kotak prompt, lalu pilih <strong>${esc(rec.file.name)}</strong>.`:'Kalau punya foto produk, upload lewat ikon upload/gambar di kotak prompt. Tanpa foto, Dreamina membuat gambar baru.'}</div></div></div>
+    <div class="g-step"><div class="g-num">4</div><div><div class="g-title">Tempel prompt, pilih rasio ${S.foto.rasio}, Generate</div><div class="g-desc">Tempel dengan <strong>Ctrl+V</strong> (HP: tekan lama → Tempel). Pilih rasio <strong>${S.foto.rasio}</strong>, lalu klik <strong>Generate</strong>.</div></div></div>
+    <div class="g-step"><div class="g-num">5</div><div><div class="g-title">Pilih hasil terbaik & download</div><div class="g-desc">Belum pas? Ubah sedikit prompt-nya atau generate ulang. Cek lagi logo dan tulisan produk sebelum dipakai.</div></div></div>
+    <div class="g-tip">💡 Dreamina memakai kredit. Kalau kredit akun gratis habis, pakai tombol <strong>Alternatif: ChatGPT</strong>.</div>`, [
+    {l:'📋 Salin Prompt',cls:'btn-copy',fn:async()=>toast(await copyText(text)?'📋 Prompt disalin':'Gagal menyalin.')},
+    {l:'↗ Buka Dreamina',cls:'btn-outline',fn:()=>openTab(url)||window.open(url,'_blank')}
+  ]);
+}
+function geminiImageHandoff(text){
+  if(!text.trim()) return toast('Prompt masih kosong.');
+  const copied = copyForHandoff(text);
+  const opened = openTab(CONFIG.urls.gemini);
+  openModal('🍌 Langkah di Gemini (Nano Banana)', `
+    ${opened?'':'<div class="warn-box" style="margin:0 0 .9rem">Tab baru diblokir browser. Klik "Buka Gemini" di bawah.</div>'}
+    <div class="g-step"><div class="g-num ok">✓</div><div><div class="g-title">Prompt ${copied?'sudah disalin':'siap disalin'}</div><div class="g-desc">Gemini belum bisa diisi otomatis, jadi tinggal tempel.</div></div></div>
+    <div class="g-step"><div class="g-num">2</div><div><div class="g-title">Pilih alat buat gambar</div><div class="g-desc">Di kotak chat Gemini, pilih alat <strong>Gambar / Create image</strong> (ikon 🍌). Nama menu bisa sedikit berbeda.</div></div></div>
+    <div class="g-step"><div class="g-num">3</div><div><div class="g-title">Tempel prompt & kirim</div><div class="g-desc">Tempel dengan <strong>Ctrl+V</strong> (HP: tekan lama → Tempel). Kalau punya logo atau foto produk, lampirkan lewat ikon ➕.</div></div></div>
+    <div class="g-step"><div class="g-num">4</div><div><div class="g-title">Revisi kalau perlu</div><div class="g-desc">Contoh: <em>"Perbesar judulnya dan ganti latar jadi lebih terang."</em></div></div></div>`, [
+    {l:'📋 Salin Prompt',cls:'btn-copy',fn:async()=>toast(await copyText(text)?'📋 Prompt disalin':'Gagal menyalin.')},
+    {l:'↗ Buka Gemini',cls:'btn-gemini',fn:()=>openTab(CONFIG.urls.gemini)||window.open(CONFIG.urls.gemini,'_blank')}
+  ]);
+}
+
+/* =========================================================
+   PANDUAN (dipakai modal)
+   ========================================================= */
+const GUIDES = {
+  konten:{title:'✍️ Cara pakai menu Konten',steps:[
+    ['Pilih kebutuhan','Klik salah satu kotak, misalnya <strong>💡 Ide Konten</strong> kalau bingung mau posting apa, atau <strong>📅 Kalender Konten</strong> untuk jadwal sebulan.'],
+    ['Isi info bisnis','Ketik nama bisnis, produk, dan target konsumen. Boleh singkat. Kalau dikosongkan, AI tetap membantu dengan asumsi umum.'],
+    ['Pilih platform & tujuan','Instagram, TikTok, Facebook, WhatsApp, YouTube Shorts, atau Shopee/Tokopedia. Prompt menyesuaikan otomatis.'],
+    ['Kirim ke AI','Klik <strong>Buka di ChatGPT</strong>. Prompt biasanya langsung terisi. Untuk <strong>Gemini</strong>, prompt disalin dulu, lalu kamu tempel di kotak chat.'],
+    ['Buat visual postingan','Di bagian <strong>🎨 Buat visual / poster</strong>, pilih jenis visual dan teks judul, lalu klik <strong>ChatGPT Image</strong> atau <strong>Gemini Nano Banana</strong>.']
+  ]},
+  foto:{title:'📸 Cara pakai menu Foto',steps:[
+    ['Upload foto produk','Seret foto ke kotak upload, atau klik <strong>Pilih Foto dari Perangkat</strong>. Format JPG, PNG, atau WebP, maksimal 10 MB. Foto hanya dicek di perangkatmu.'],
+    ['Pilih mau dibuat jadi apa','Foto produk profesional, food photography, fashion, poster promosi, atau lifestyle. Atur pilihan tambahan di bawahnya.'],
+    ['Isi info produk & gaya','Nama produk, jenis, konsep visual, warna, platform, dan rasio. Untuk poster, isi teks yang mau ditulis.'],
+    ['Klik GENERATE DI DREAMINA','Prompt disalin dan Dreamina terbuka. Login, <strong>upload foto produk</strong> sebagai referensi, <strong>tempel prompt</strong>, pilih rasio, lalu <strong>Generate</strong>.']
+  ]},
+  video:{title:'🎬 Cara pakai menu Video',steps:[
+    ['Upload foto referensi (opsional)','Foto produk membantu Flow menjaga bentuk dan warna produk. Bisa juga pakai foto dari menu Foto.'],
+    ['Pilih jenis video & isi detail','Promosi, cinematic, makanan, fashion, storytelling, iklan pendek, diskon, atau dari foto. Atur durasi, rasio, gaya, dan suara.'],
+    ['Baca storyboard','Setiap adegan berisi visual, gerakan kamera, gerakan objek, cahaya, teks overlay, dan prompt Flow siap salin.'],
+    ['Klik BUKA GOOGLE FLOW','Prompt adegan 1 disalin otomatis dan flow.google.com terbuka. Di Flow: buat project, pilih <strong>Frames to Video</strong> (pakai foto) atau <strong>Text to Video</strong>, tempel prompt, lalu generate. Ulangi untuk tiap adegan.']
+  ]},
+};
+
+/* =========================================================
+   ANALISIS FOTO LOKAL (canvas) — bukan AI, hanya pengukuran piksel
+   ========================================================= */
+function analyzeImage(img){
+  const w=img.naturalWidth, h=img.naturalHeight;
+  const S=96, sc=Math.min(1, S/Math.max(w,h)); const cw=Math.max(1,Math.round(w*sc)), ch=Math.max(1,Math.round(h*sc));
+  const cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+  const ctx=cv.getContext('2d',{willReadFrequently:true}); ctx.drawImage(img,0,0,cw,ch);
+  const d=ctx.getImageData(0,0,cw,ch).data;
+  let sumL=0, sumL2=0, sumS=0, n=0; const edge=[], center={};
+  const bx=Math.max(1,Math.round(cw*.1)), by=Math.max(1,Math.round(ch*.1));
+  for(let y=0;y<ch;y++) for(let x=0;x<cw;x++){
+    const i=(y*cw+x)*4; if(d[i+3]<20) continue;
+    const r=d[i],g=d[i+1],b=d[i+2]; const L=.2126*r+.7152*g+.0722*b;
+    sumL+=L; sumL2+=L*L; n++;
+    const mx=Math.max(r,g,b), mn=Math.min(r,g,b); sumS += mx===0?0:(mx-mn)/mx;
+    const isEdge = x<bx||x>=cw-bx||y<by||y>=ch-by;
+    if(isEdge) edge.push([r,g,b,L]);
+    else if(x>cw*.2&&x<cw*.8&&y>ch*.2&&y<ch*.8){ const k=(r>>5)+','+(g>>5)+','+(b>>5); (center[k]??=[0,0,0,0]); center[k][0]+=r; center[k][1]+=g; center[k][2]+=b; center[k][3]++; }
+  }
+  n=Math.max(1,n);
+  const mean=sumL/n, contrast=Math.sqrt(Math.max(0,sumL2/n-mean*mean));
+  let er=0,eg=0,eb=0,el=0,el2=0; edge.forEach(p=>{er+=p[0];eg+=p[1];eb+=p[2];el+=p[3];el2+=p[3]*p[3];});
+  const en=Math.max(1,edge.length); const bg=[er/en,eg/en,eb/en]; const eMean=el/en; const eStd=Math.sqrt(Math.max(0,el2/en-eMean*eMean));
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+  const buckets=Object.values(center).map(v=>({c:[v[0]/v[3],v[1]/v[3],v[2]/v[3]],n:v[3]})).sort((a,b)=>b.n-a.n);
+  const prod=[]; const totalC=buckets.reduce((a,b)=>a+b.n,0)||1;
+  for(const bk of buckets){ if(prod.length>=3) break; if(bk.n/totalC<0.04) break; if(dist(bk.c,bg)<55) continue; if(prod.some(p=>dist(p,bk.c)<60)) continue; prod.push(bk.c); }
+  const allPal=[]; for(const bk of buckets){ if(allPal.length>=5) break; if(allPal.some(p=>dist(p,bk.c)<50)) continue; allPal.push(bk.c); }
+  const ratio=w/h; const known=[['1:1',1],['4:5',.8],['3:4',.75],['2:3',.667],['9:16',.5625],['5:4',1.25],['4:3',1.333],['3:2',1.5],['16:9',1.778]];
+  const ratioLabel=known.reduce((a,b)=>Math.abs(b[1]-ratio)<Math.abs(a[1]-ratio)?b:a)[0];
+  return {
+    w,h,minSide:Math.min(w,h),ratioLabel,orient: ratio>1.05?'landscape':ratio<0.95?'portrait':'persegi',
+    brightness:Math.round(mean), contrast:Math.round(contrast), saturation:+(sumS/n).toFixed(2),
+    bgHex:rgbToHex(...bg), bgBusy:eStd>40, bgSimple:eStd<18, bgStd:Math.round(eStd),
+    productColors: prod.map(c=>rgbToHex(...c)), palette: allPal.map(c=>rgbToHex(...c))
+  };
+}
+
+/* =========================================================
+   KOMPONEN UPLOADER (dipakai Foto & Video)
+   ========================================================= */
+function createUploader(mount, key, onChange){
+  mount.innerHTML = `
+  <div class="dropzone" tabindex="0" role="button" aria-label="Area upload foto. Tekan Enter untuk memilih foto, atau seret foto ke sini.">
+    <div class="dz-ico" aria-hidden="true">📤</div>
+    <div class="dz-title">Seret & lepas foto di sini</div>
+    <div class="dz-or">atau</div>
+    <button class="btn-pick" type="button" tabindex="-1">📁 Pilih Foto dari Perangkat</button>
+    <div class="dz-note">JPG, JPEG, PNG, WebP · maks ${CONFIG.maxFileMB} MB · bisa juga tempel (Ctrl+V)</div>
+    <input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden aria-hidden="true"/>
+  </div>
+  <div class="up-error" role="alert" hidden></div>
+  <div class="up-preview" hidden>
+    <div class="up-img-wrap"><img alt="Preview foto produk"/></div>
+    <div>
+      <div class="up-name"></div><div class="up-meta"></div>
+      <div class="up-actions">
+        <button class="btn-ghost" type="button" data-act="replace">🔄 Ganti Foto</button>
+        <button class="btn-ghost danger" type="button" data-act="remove">🗑️ Hapus</button>
+      </div>
+    </div>
+  </div>
+  <div class="analysis" hidden></div>`;
+  const dz=$('.dropzone',mount), input=$('input[type=file]',mount), err=$('.up-error',mount), prev=$('.up-preview',mount), ana=$('.analysis',mount), img=$('img',mount);
+  const showErr = m => { err.textContent = m; err.hidden = !m; };
+
+  function validate(file){
+    const ext=(file.name.split('.').pop()||'').toLowerCase();
+    if(/heic|heif/.test(ext) || /heic|heif/.test(file.type)) return 'Format HEIC/HEIF (foto iPhone) belum didukung. Ubah ke JPG dulu: di iPhone buka Pengaturan → Kamera → Format → "Paling Kompatibel", atau kirim foto ke diri sendiri lewat WhatsApp lalu simpan.';
+    const typeOk = CONFIG.allowedTypes.includes(file.type) || (!file.type && CONFIG.allowedExt.includes(ext));
+    if(!typeOk) return `Format "${ext||file.type||'tidak dikenal'}" tidak didukung. Pakai JPG, JPEG, PNG, atau WebP ya.`;
+    if(file.size > CONFIG.maxFileMB*1048576) return `Ukuran foto ${fmtSize(file.size)} terlalu besar. Maksimal ${CONFIG.maxFileMB} MB. Coba kompres atau screenshot fotonya.`;
+    if(file.size < 1024) return 'File terlalu kecil atau rusak. Coba pilih foto lain.';
+    return null;
+  }
+  function setFile(file){
+    if(!file) return;
+    const e=validate(file); if(e){ showErr(e); return; }
+    showErr('');
+    const url=URL.createObjectURL(file);
+    const probe=new Image();
+    probe.onload=()=>{
+      let analysis=null; try{ analysis=analyzeImage(probe); }catch(x){ console.warn('Analisis gagal',x); }
+      const old=IMG[key]; if(old && old.url) URL.revokeObjectURL(old.url);
+      IMG[key]={file,url,analysis,w:probe.naturalWidth,h:probe.naturalHeight,png:null};
+      const rec=IMG[key]; rec.pngPromise=makePng(probe).then(b=>{ rec.png=b; return b; }).catch(()=>null);
+      img.src=url;
+      $('.up-name',mount).textContent=file.name;
+      $('.up-meta',mount).textContent=`${probe.naturalWidth}×${probe.naturalHeight} px · ${fmtSize(file.size)} · ${(file.type||'').replace('image/','').toUpperCase()}`;
+      dz.hidden=true; prev.hidden=false;
+      renderAnalysis(analysis);
+      onChange && onChange(IMG[key]);
+      toast('✅ Foto berhasil diunggah');
+    };
+    probe.onerror=()=>{ URL.revokeObjectURL(url); showErr('Foto tidak bisa dibuka. File mungkin rusak, coba foto lain.'); };
+    probe.src=url;
+  }
+  function renderAnalysis(a){
+    if(!a){ ana.hidden=true; return; }
+    const chips=[];
+    chips.push(`<span class="a-chip">📐 ${a.orient} ±${a.ratioLabel}</span>`);
+    chips.push(a.minSide<800?`<span class="a-chip warn">🔍 Resolusi kecil</span>`:`<span class="a-chip ok">🔍 Resolusi cukup</span>`);
+    chips.push(a.brightness<90?`<span class="a-chip warn">🌑 Agak gelap</span>`:a.brightness>200?`<span class="a-chip warn">☀️ Terlalu terang</span>`:`<span class="a-chip ok">💡 Cahaya cukup</span>`);
+    chips.push(a.contrast<38?`<span class="a-chip warn">🌫️ Kontras datar</span>`:`<span class="a-chip ok">◐ Kontras oke</span>`);
+    chips.push(a.bgBusy?`<span class="a-chip warn">🧩 Latar ramai</span>`:a.bgSimple?`<span class="a-chip ok">⬜ Latar polos</span>`:`<span class="a-chip">🖼️ Latar sederhana</span>`);
+    const sw = a.productColors.length ? a.productColors.map(h=>`<span class="a-sw" style="background:${h}" title="${h} · ${colorName(h).id}"></span>`).join('') : '<span>tidak terdeteksi jelas</span>';
+    ana.innerHTML=`<div class="analysis-title">🔎 Cek foto otomatis <small>pengukuran sederhana di perangkatmu, bukan AI</small></div><div class="a-chips">${chips.join('')}</div><div class="a-swatches">Perkiraan warna produk: ${sw}</div>`;
+    ana.hidden=false;
+  }
+  function clear(){
+    const old=IMG[key]; if(old && old.url) URL.revokeObjectURL(old.url);
+    IMG[key]=null; input.value=''; img.removeAttribute('src');
+    dz.hidden=false; prev.hidden=true; ana.hidden=true; showErr('');
+    onChange && onChange(null);
+    toast('🗑️ Foto dihapus');
+  }
+  dz.addEventListener('click',e=>{ if(e.target===input) return; input.click(); });
+  dz.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); }});
+  input.addEventListener('change',()=>{ if(input.files[0]) setFile(input.files[0]); input.value=''; });
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.add('drag'); }));
+  ['dragleave','dragend'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.remove('drag')));
+  dz.addEventListener('drop',e=>{ e.preventDefault(); dz.classList.remove('drag'); const f=e.dataTransfer.files && e.dataTransfer.files[0]; if(f) setFile(f); else showErr('Tidak ada file gambar yang terdeteksi.'); });
+  mount.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(!b) return; if(b.dataset.act==='replace') input.click(); if(b.dataset.act==='remove') clear(); });
+  return {setFile, clear};
+}
+
+/* =========================================================
+   RENDER: GRID & PILIHAN
+   ========================================================= */
+function optHTML(v, icon, l, d){ return `<button class="opt" type="button" data-value="${v}" aria-pressed="false"><span class="opt-ico" aria-hidden="true">${icon}</span><span class="opt-label">${l}</span>${d?`<span class="opt-desc">${d}</span>`:''}</button>`; }
+function chipHTML(v, l){ return `<button class="chip" type="button" data-value="${v}" aria-pressed="false">${l}</button>`; }
+function options(obj, labelFn){ return Object.entries(obj).map(([k,v])=>`<option value="${esc(k)}">${esc(labelFn?labelFn(k,v):v)}</option>`).join(''); }
+
+function buildStatic(){
+  $('#grid-fitur').innerHTML = Object.entries(FITUR).map(([k,f])=>optHTML(k,f.icon,f.l,f.d)).join('');
+  $('#k-platform').innerHTML = Object.keys(PLATFORMS).map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
+  $('#k-tujuan').innerHTML = options(GOALS,(k,v)=>v.l);
+  $('#chips-gaya').innerHTML = Object.entries(TONES).map(([k,t])=>chipHTML(k,t.l)).join('');
+  $('#quick-grid').innerHTML = QUICK.map((q,i)=>`<button class="quick-btn" type="button" data-quick="${i}" aria-label="${esc(q.l)} untuk ${esc(q.plat)}"><div class="quick-ico" aria-hidden="true">${q.icon}</div><div class="quick-label">${esc(q.l)}</div><div class="quick-plat">${esc(q.plat)}</div></button>`).join('');
+
+  $('#grid-need').innerHTML = Object.entries(NEEDS).map(([k,n])=>optHTML(k,n.icon,n.l,n.d)).join('');
+  const catOpts = options(CATS,(k,v)=>`${v.icon} ${v.l}`);
+  $('#f-jenis').innerHTML = catOpts; $('#v-jenis').innerHTML = catOpts;
+  $('#grid-konsep').innerHTML = Object.entries(CONCEPTS).map(([k,c])=>optHTML(k,c.icon,c.l,'')).join('');
+  $('#f-platform').innerHTML = options(IMG_PLATFORMS,(k,v)=>`${v.l} (${v.r})`);
+  $('#chips-rasio').innerHTML = Object.keys(RATIOS).map(r=>chipHTML(r,r)).join('');
+
+  $('#grid-vtype').innerHTML = Object.entries(VTYPES).map(([k,t])=>optHTML(k,t.icon,t.l,t.d)).join('');
+  $('#chips-durasi').innerHTML = Object.entries(DURASI).map(([k,d])=>chipHTML(k,d.l)).join('');
+  $('#chips-vrasio').innerHTML = ['9:16','16:9','1:1'].map(r=>chipHTML(r,r)).join('');
+  $('#v-platform').innerHTML = Object.keys(VPLATFORM_CTA).map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
+  $('#chips-gayav').innerHTML = Object.entries(VSTYLES).map(([k,v])=>chipHTML(k,v.l)).join('');
+  $('#v-audio').innerHTML = options(AUDIO);
+  $('#chips-lang').innerHTML = chipHTML('en','🇬🇧 Inggris') + chipHTML('id','🇮🇩 Indonesia');
+
+  $('#grid-vjenis').innerHTML = Object.entries(VISUAL_TYPES).map(([k,t])=>optHTML(k,t.icon,t.l,'')).join('');
+  $('#chips-vgaya').innerHTML = Object.entries(CONCEPTS).map(([k,c])=>chipHTML(k,c.icon+' '+c.l)).join('');
+  $('#chips-vrasio2').innerHTML = Object.keys(RATIOS).map(x=>chipHTML(x,x)).join('');
+}
+
+function renderNeedSubopts(){
+  const s=S.foto, box=$('#need-subopts');
+  let h='';
+  const checks=(arr,base)=>`<div class="checks">${arr.map(([k,l])=>`<label class="check"><input type="checkbox" data-bind="${base}.${k}"/> ${l}</label>`).join('')}</div>`;
+  if(s.need==='produk') h=`<div class="subopts"><div class="subopts-title">Yang mau diperbaiki</div>${checks(PRODUK_OPTS,'foto.opts')}</div>`;
+  if(s.need==='food') h=`<div class="subopts"><div class="subopts-title">Yang mau diperbaiki</div>${checks(FOOD_OPTS,'foto.food')}<div class="field" style="margin-top:.7rem"><label class="label" for="food-setting">Suasana latar</label><select class="select" id="food-setting" data-bind="foto.food.setting">${options(FOOD_SETTING_L)}</select></div></div>`;
+  if(s.need==='fashion') h=`<div class="subopts"><div class="form-grid"><div class="field"><label class="label" for="fa-mode">Jenis foto</label><select class="select" id="fa-mode" data-bind="foto.fashion.mode">${options(FASHION_MODES)}</select></div><div class="field" ${s.fashion.mode!=='model'?'hidden':''} id="fa-model-wrap"><label class="label" for="fa-model">Model</label><select class="select" id="fa-model" data-bind="foto.fashion.model">${options(MODEL_L)}</select></div></div></div>`;
+  if(s.need==='poster') h=`<div class="subopts"><div class="subopts-title">Jenis poster</div><div class="chips" data-bind="foto.poster.tipe">${Object.entries(POSTER_TYPES).map(([k,v])=>chipHTML(k,v.l)).join('')}</div></div>`;
+  if(s.need==='lifestyle') h=`<div class="subopts"><div class="field"><label class="label" for="life-setting">Suasana penggunaan</label><select class="select" id="life-setting" data-bind="foto.life.setting">${options(LIFE_SETTING_L)}</select></div><div class="checks" style="margin-top:.6rem"><label class="check"><input type="checkbox" data-bind="foto.life.tangan"/> ✋ Produk dipegang tangan</label><label class="check"><input type="checkbox" data-bind="foto.life.orang"/> 🧑 Ada orang memakai produk</label></div></div>`;
+  box.innerHTML=h;
+  hydrate(box);
+  $('#poster-fields').hidden = s.need!=='poster';
+}
+
+/* Sinkronkan elemen [data-bind] dengan state */
+function hydrate(root=document){
+  $$('[data-bind]',root).forEach(el=>{
+    const v=getPath(S, el.dataset.bind);
+    if(el.matches('.opt-grid,.chips')){ $$('[data-value]',el).forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.value)===String(v))); }
+    else if(el.type==='checkbox') el.checked=!!v;
+    else if(v!==undefined && el.value!==v) el.value=v;
+  });
+}
+
+/* =========================================================
+   RENDER PER PANEL
+   ========================================================= */
+const dirty = {konten:false, foto:false, video:false, visual:false};
+function setPrompt(tab, id, text){
+  const ta=$('#'+id);
+  if(dirty[tab]){ $('#dirty-'+tab).hidden=false; return; }
+  ta.value=text; updateCount(id);
+}
+function updateCount(id){ const el=$(`[data-count="${id}"]`); if(el){ const v=$('#'+id).value; el.textContent=`${v.length.toLocaleString('id-ID')} karakter · ${v.trim()?v.trim().split(/\s+/).length:0} kata`; } }
+
+function renderKonten(){ setPrompt('konten','prompt-konten', promptKonten(S.konten)); renderVisual(); }
+function renderVisual(){ setPrompt('visual','prompt-visual', promptVisual(S.konten, S.visual)); }
+
+function renderFoto(){
+  const s=S.foto, A=IMG.foto && IMG.foto.analysis;
+  const has=!!(IMG.foto);
+  $('#btn-dreamina').innerHTML = (has ? '🎨 GENERATE DI DREAMINA' : '🎨 BUAT GAMBAR DI DREAMINA') + ' <small>prompt disalin otomatis</small>';
+  $('#foto-mode-note').textContent = has ? '📎 Pakai foto referensi · prompt bahasa Inggris' : '🆕 Tanpa foto · prompt bahasa Inggris';
+  $('#f-warna-name').textContent = s.warnaAuto ? 'AI akan memilih palet yang cocok' : `${colorName(s.warna).id} · ${s.warna}`;
+  $('#f-warna').disabled = s.warnaAuto;
+  $('#rasio-hint').textContent = `${RATIOS[s.rasio].px}${IMG_PLATFORMS[s.platform].r===s.rasio?' · rekomendasi platform':''}`;
+  const sw=$('#f-swatches');
+  if(A && A.palette.length){ sw.hidden=false; sw.innerHTML='Ambil dari foto: '+A.palette.map(h=>`<button type="button" class="swatch" style="background:${h}" data-swatch="${h}" aria-label="Pakai warna ${colorName(h).id} ${h}" title="${h}"></button>`).join(''); }
+  else sw.hidden=true;
+  setPrompt('foto','prompt-foto', promptDreamina(s, A));
+}
+
+let lastVideo=null;
+function renderVideo(){
+  const s=S.video, A=IMG.video && IMG.video.analysis;
+  const v=buildVideo(s, A); lastVideo=v;
+  const credits = v.n*10;
+  const sceneHTML = v.scenes.map(x=>`
+    <article class="scene" aria-label="Adegan ${x.n}">
+      <div class="scene-head"><span class="scene-num">${x.n}</span><span class="scene-title">${esc(x.title)}</span><span class="scene-time">${x.time}</span></div>
+      <div class="scene-body">
+        <div class="sb-item full"><b>🎥 Visual</b>${esc(x.visual)}</div>
+        <div class="sb-item"><b>📹 Gerakan kamera</b>${esc(x.cam)}</div>
+        <div class="sb-item"><b>🌀 Gerakan objek</b>${esc(x.mot)}</div>
+        <div class="sb-item"><b>💡 Pencahayaan</b>${esc(x.light)}</div>
+        <div class="sb-item"><b>✨ Suasana</b>${esc(x.mood)}</div>
+        <div class="sb-item"><b>🔀 Transisi</b>${esc(x.tr)}</div>
+        <div class="sb-item"><b>🔤 Teks overlay</b>${esc(x.ov)}</div>
+        <div class="sb-item full"><b>🔊 Audio</b>${esc(x.audio)}</div>
+      </div>
+      <div class="scene-prompt" tabindex="0" aria-label="Prompt Flow adegan ${x.n}">${esc(x.prompt)}</div>
+      <div class="scene-actions">
+        <button class="btn-mini" type="button" data-scene-copy="${x.n-1}">📋 Salin prompt adegan ${x.n}</button>
+        <button class="btn-mini" type="button" data-scene-flow="${x.n-1}">🎬 Salin & buka Flow</button>
+      </div>
+    </article>`).join('');
+  $('#video-output').innerHTML = `
+    <div class="concept-box"><h3>💡 Konsep video</h3>${esc(v.flowConcept)}
+      <div class="meta-row"><span class="meta-pill">🎞️ ${v.n} klip</span><span class="meta-pill">⏱️ ${s.durasi} dtk</span><span class="meta-pill">📐 ${s.rasio}</span><span class="meta-pill">${v.hasPhoto?'🖼️ Frames to Video':'✍️ Text to Video'}</span><span class="meta-pill">🎟️ ±${credits} kredit (Veo Lite)</span></div>
+    </div>
+    ${v.warn.map(w=>`<div class="warn-box">⚠️ ${esc(w)}</div>`).join('')}
+    ${sceneHTML}
+    <div class="out-section"><h3>🚫 Negative prompt / hindari</h3><p class="hint" style="font-size:.76rem;color:var(--text2)">${esc(v.negative)}</p><p class="hint">Sudah otomatis masuk di bagian "Avoid/Hindari" tiap prompt.</p></div>
+    <div class="out-section"><h3>🔤 Saran teks overlay & CTA</h3><ul class="out-list">${v.overlays.map(o=>`<li>${esc(o)}</li>`).join('')}</ul><p class="hint">Tambahkan teks di CapCut/Canva supaya ejaan & angka pasti benar.</p></div>
+    <div class="honest-note"><strong>Soal kredit:</strong> akun Google gratis saat ini mendapat kredit harian di Flow (sekitar 50 kredit/hari; Veo 3.1 Lite ±10 kredit per klip 8 detik). Angka bisa berubah, jadi cek saldo di Flow sebelum generate.</div>`;
+  setPrompt('video','prompt-video', videoFullText(v, s));
+  $('#btn-use-foto').hidden = !(IMG.foto && (!IMG.video || IMG.video.file!==IMG.foto.file));
+}
+
+/* =========================================================
+   LIBRARY
+   ========================================================= */
+const phRegex = /\[([A-Z][A-Z0-9 ,:\/\-]*(?:[^\]]*)?)\]/g;
+function libText(item){ return S.lib.custom[item.id] ?? item.p; }
+function placeholders(text){ const set=new Set(); let m; phRegex.lastIndex=0; while((m=phRegex.exec(text))) set.add(m[1]); return [...set]; }
+function libDefaults(){
+  return {'NAMA PRODUK': S.foto.nama || S.video.nama || S.konten.produk, 'NAMA BISNIS': S.konten.bisnis, 'TARGET': S.konten.target || S.video.audiens};
+}
+function phValue(name){ const v=S.lib.vals[name]; if(v) return v; const d=libDefaults()[name]; return d||''; }
+function fillLib(text){ return text.replace(phRegex,(all,name)=>phValue(name)||all); }
+function renderLibrary(){
+  if(!$('#lib-grid')) return;
+  const q=($('#lib-search').value||'').toLowerCase().trim(); const cat=S.lib.cat;
+  const items=LIB.filter(it=>(cat==='semua'||it.cat===cat) && (!q || (it.title+' '+libText(it)+' '+LIB_CATS[it.cat]).toLowerCase().includes(q)));
+  $('#lib-count').textContent = `${items.length} dari ${LIB.length} prompt`;
+  $('#lib-grid').innerHTML = items.length ? items.map(it=>{
+    const t=libText(it); const ph=placeholders(t);
+    return `<article class="lib-card">
+      <div class="lib-top"><span class="lib-cat">${esc(LIB_CATS[it.cat])}</span><span class="lib-target">${TARGET_L[it.target]}</span></div>
+      <h3 class="lib-title">${esc(it.title)}${S.lib.custom[it.id]?' <small style="color:var(--amber);font-size:.7rem">• diedit</small>':''}</h3>
+      <p class="lib-snippet">${esc(t)}</p>
+      ${ph.length?`<div class="lib-ph">${ph.map(p=>`<span class="${phValue(p)?'filled':''}">${phValue(p)?'✓ ':''}[${esc(p)}]</span>`).join('')}</div>`:''}
+      <div class="lib-actions">
+        <button class="use" type="button" data-lib-use="${it.id}">▶ Gunakan</button>
+        <button type="button" data-lib-edit="${it.id}">✏️ Edit</button>
+        <button type="button" data-lib-copy="${it.id}">📋 Salin</button>
+      </div>
+    </article>`;}).join('') : `<div class="lib-empty">Tidak ada prompt yang cocok. Coba kata lain atau pilih "Semua".</div>`;
+}
+
+/* =========================================================
+   HANDOFF KE PLATFORM AI (jujur: tidak ada pengiriman otomatis foto)
+   ========================================================= */
+/* Link ChatGPT dengan prompt terisi.
+   ?q= gagal untuk prompt panjang (URL kepanjangan untuk server),
+   jadi prompt panjang dikirim lewat #?q= (bagian hash tidak dikirim ke server). */
+function chatgptUrl(text){
+  if(text.length > CONFIG.maxPrefillChars) return CONFIG.urls.chatgpt;
+  const q = encodeURIComponent(text);
+  return text.length <= CONFIG.shortQueryChars ? CONFIG.urls.chatgpt+'?q='+q : CONFIG.urls.chatgpt+'#?q='+q;
+}
+function sendChatGPT(text){
+  if(!text.trim()) return toast('Prompt masih kosong.');
+  const copied = copyForHandoff(text);
+  const url = chatgptUrl(text);
+  const ok = openTab(url);
+  if(!ok) return popupBlocked(url, copied);
+  toast(text.length<=CONFIG.maxPrefillChars ? '🚀 ChatGPT terbuka. Kalau kotak chat kosong, tempel saja (prompt sudah disalin).' : '🚀 ChatGPT terbuka. Prompt panjang, jadi tempel (paste) di kotak chat.', 4500);
+}
+function sendGemini(text){
+  if(!text.trim()) return toast('Prompt masih kosong.');
+  const copied = copyForHandoff(text);
+  const ok = openTab(CONFIG.urls.gemini);
+  if(!ok) return popupBlocked(CONFIG.urls.gemini, copied);
+  toast(copied ? '✨ Gemini terbuka. Prompt sudah disalin, tinggal tempel (paste) lalu kirim.' : '✨ Gemini terbuka. Salin prompt dulu dengan tombol Salin.', 4500);
+}
+function popupBlocked(url, copied){
+  openModal('Tab baru diblokir browser',
+    `<p class="g-desc">Browser kamu memblokir pembukaan tab baru. ${copied?'Prompt <strong>sudah disalin</strong>. ':''}Klik tombol di bawah untuk membuka secara manual.</p>`,
+    [{l:'🔗 Buka Sekarang',cls:'btn-copy',fn:()=>{ window.open(url,'_blank'); closeModal(); }},{l:'Tutup',cls:'btn-outline',fn:closeModal}]);
+}
+
+/* Edit foto: salin prompt → buka ChatGPT polos → panduan lampirkan foto */
+/* ===== Salin foto ke clipboard (PNG) ===== */
+function makePng(img){
+  return new Promise((res,rej)=>{
+    const MAX=2048, sc=Math.min(1, MAX/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas'); c.width=Math.round(img.naturalWidth*sc); c.height=Math.round(img.naturalHeight*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png');
+  });
+}
+const canCopyImage = () => !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem && window.isSecureContext);
+async function writeImage(rec){
+  if(!rec || !canCopyImage()) return false;
+  try{
+    // blob siap → langsung; belum siap → kirim Promise (didukung Chrome & Safari)
+    const data = rec.png || rec.pngPromise.then(b=>{ if(!b) throw new Error('png'); return b; });
+    await navigator.clipboard.write([new ClipboardItem({'image/png': data})]);
+    return true;
+  }catch(e){ return false; }
+}
+async function copyImage(rec){
+  const ok = await writeImage(rec);
+  toast(ok ? '🖼️ Foto disalin. Klik kotak chat lalu tekan Ctrl+V (Mac: Cmd+V).' : 'Browser ini belum bisa menyalin foto. Lampirkan lewat ikon ➕/📎 ya.', 4500);
+  return ok;
+}
+const pasteKey = () => /Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent) ? 'Cmd+V' : 'Ctrl+V';
+const isTouch = () => window.matchMedia('(pointer:coarse)').matches;
+
+/* Edit foto:
+   ChatGPT → prompt terisi lewat link, FOTO disalin ke clipboard → pengguna cukup paste.
+   Gemini  → tidak bisa isi otomatis, jadi prompt yang disalin, foto lewat tombol. */
+async function photoHandoff(text, platform='chatgpt', rec=null){
+  if(!text.trim()) return toast('Prompt masih kosong.');
+  const isGPT = platform!=='gemini';
+  const name = isGPT ? 'ChatGPT' : 'Gemini';
+  const prefill = isGPT && text.length <= CONFIG.maxPrefillChars;
+  const url = isGPT ? chatgptUrl(text) : CONFIG.urls.gemini;
+  let imgCopied=false, copied=false;
+  if(prefill && rec) imgCopied = await writeImage(rec);   // clipboard berisi FOTO
+  if(!imgCopied) copied = copyForHandoff(text);            // clipboard berisi PROMPT
+  const opened = openTab(url);
+  const fname = rec ? ` (<strong>${esc(rec.file.name)}</strong>)` : '';
+  const K = pasteKey();
+  const revisi = `<div class="g-step"><div class="g-num">✎</div><div><div class="g-title">Belum pas? Minta revisi</div><div class="g-desc">Balas misalnya: <em>"Pertahankan produk persis seperti foto asli. Buat latarnya lebih terang dan rapikan bayangannya."</em></div></div></div>`;
+  let steps;
+  if(imgCopied){
+    steps = `
+    <div class="g-step"><div class="g-num ok">✓</div><div><div class="g-title">Prompt otomatis terisi di ChatGPT</div><div class="g-desc">Sudah ada di kotak chat.</div></div></div>
+    <div class="g-step"><div class="g-num ok">✓</div><div><div class="g-title">Foto produk sudah disalin</div><div class="g-desc">Foto${fname} sudah ada di clipboard, jadi tidak perlu mencari file lagi.</div></div></div>
+    <div class="g-step"><div class="g-num">3</div><div><div class="g-title">${isTouch()?'Tekan lama kotak chat → Tempel':`Klik kotak chat, tekan ${K}`}</div><div class="g-desc">Foto langsung masuk sebagai lampiran.${isTouch()?' Kalau di HP foto tidak muncul, pakai ikon <strong>➕/📎</strong> lalu pilih fotonya.':''}</div></div></div>
+    <div class="g-step"><div class="g-num">4</div><div><div class="g-title">Tekan kirim</div><div class="g-desc">ChatGPT membuat gambar dari foto + prompt.</div></div></div>
+    ${revisi}
+    <div class="g-tip">💡 Kotak chat ChatGPT ternyata kosong? <strong>Tempel fotonya dulu</strong>, lalu klik <strong>"Salin Prompt"</strong> di bawah dan tempel lagi. Kalau ChatGPT langsung mengirim prompt sebelum foto masuk, tempel fotonya lalu ketik <em>"Pakai foto ini."</em></div>`;
+  } else {
+    const attach = rec
+      ? (canCopyImage() ? `Klik <strong>"Salin Foto"</strong> di bawah lalu tempel (${K}) di kotak chat, atau pakai ikon <strong>➕/📎</strong> dan pilih fotonya${fname}.` : `Klik ikon <strong>➕/📎</strong> di kotak chat, lalu pilih foto produk kamu${fname}.`)
+      : `Kalau punya foto produk, lampirkan lewat ikon <strong>➕/📎</strong>. Tanpa foto, AI akan membuat gambar baru.`;
+    steps = `
+    <div class="g-step"><div class="g-num ok">✓</div><div><div class="g-title">${prefill?'Prompt otomatis terisi di ChatGPT':`Prompt ${copied?'sudah disalin':'siap disalin'}`}</div><div class="g-desc">${prefill?'Kalau kotak chat ternyata kosong, tempel saja (prompt juga sudah disalin).':(isGPT?'Prompt terlalu panjang untuk diisi otomatis.':'Gemini belum mendukung prompt yang terisi otomatis.')+' Tempel di kotak chat.'}</div></div></div>
+    <div class="g-step"><div class="g-num">2</div><div><div class="g-title">${rec?'Lampirkan foto produk':'Foto (opsional)'}</div><div class="g-desc">${attach}</div></div></div>
+    <div class="g-step"><div class="g-num">3</div><div><div class="g-title">${prefill?'Tekan kirim':'Tempel prompt & kirim'}</div><div class="g-desc">${prefill?'ChatGPT membuat gambarnya.':`Tempel prompt (${K}, atau tekan lama → Tempel di HP), lalu kirim.`}${rec&&!canCopyImage()?'':''}</div></div></div>
+    ${revisi}
+    ${rec&&!canCopyImage()?'<div class="g-tip">ℹ️ Browser ini belum mendukung salin foto otomatis (biasanya karena preview di dalam aplikasi lain). Buka file PostMudah langsung di Chrome supaya foto ikut tersalin.</div>':''}`;
+  }
+  const body = `${opened?'':`<div class="warn-box" style="margin:0 0 .9rem">Tab baru diblokir browser. Klik "Buka ${name}" di bawah.</div>`}${steps}
+    <div class="g-tip">💡 Akun gratis ${name} punya batas jumlah gambar per hari. Kalau limit habis, coba lagi besok.</div>`;
+  const foot=[];
+  if(rec && canCopyImage()) foot.push({l:imgCopied?'🖼️ Salin Foto Lagi':'🖼️ Salin Foto',cls:imgCopied?'btn-outline':'btn-copy',fn:()=>copyImage(rec)});
+  foot.push({l:'📋 Salin Prompt',cls:imgCopied?'btn-outline':'btn-copy',fn:async()=>{ toast(await copyText(text)?'📋 Prompt disalin':'Gagal menyalin. Pilih teks lalu salin manual.'); }});
+  foot.push({l:`↗ Buka ${name}`,cls:isGPT?'btn-gpt':'btn-gemini',fn:()=>openTab(url)||window.open(url,'_blank')});
+  openModal(imgCopied?'📎 Tinggal tempel foto & kirim':`📎 Langkah di ${name}`, body, foot);
+  toast(imgCopied?`✅ Prompt terisi & foto disalin. Di ChatGPT tekan ${K} lalu kirim.`:'🚀 '+name+' terbuka.',4500);
+}
+
+/* Google Flow */
+function flowHandoff(text, sceneNo){
+  const copied = copyForHandoff(text);
+  const opened = openTab(CONFIG.urls.flow);
+  const v=lastVideo; const s=S.video;
+  const body = `
+    ${opened?'':'<div class="warn-box" style="margin:0 0 .9rem">Tab baru diblokir browser. Klik "Buka Google Flow" di bawah.</div>'}
+    <div class="g-step"><div class="g-num ok">✓</div><div><div class="g-title">Prompt ${sceneNo?`adegan ${sceneNo} `:''}${copied?'sudah disalin':'siap disalin'}</div><div class="g-desc">Tinggal tempel di Flow.</div></div></div>
+    <div class="g-step"><div class="g-num">2</div><div><div class="g-title">Login & buat project</div><div class="g-desc">Masuk dengan akun Google, lalu klik <strong>New project</strong> (nama menu bisa sedikit berbeda).</div></div></div>
+    <div class="g-step"><div class="g-num">3</div><div><div class="g-title">${v&&v.hasPhoto?'Pilih "Frames to Video" & unggah foto':'Pilih "Text to Video"'}</div><div class="g-desc">${v&&v.hasPhoto?`Unggah foto produk kamu sebagai frame awal${IMG.video?` (<strong>${esc(IMG.video.file.name)}</strong>)`:''}. Foto <strong>tidak terkirim otomatis</strong> dari PostMudah.`:'Tanpa foto referensi, cukup tempel prompt teks.'}</div></div></div>
+    <div class="g-step"><div class="g-num">4</div><div><div class="g-title">Tempel prompt, atur, generate</div><div class="g-desc">Pilih rasio <strong>${s.rasio}</strong>. Pilih model hemat kredit (misalnya <strong>Veo 3.1 Lite/Fast</strong>), lalu generate.</div></div></div>
+    <div class="g-step"><div class="g-num">5</div><div><div class="g-title">Ulangi untuk adegan berikutnya</div><div class="g-desc">Kembali ke tab ini, klik <strong>"Salin prompt adegan 2"</strong>, dan seterusnya. Gabungkan klip di Scenebuilder Flow atau CapCut, lalu tambah teks & CTA.</div></div></div>
+    <div class="g-tip green">🎟️ Akun gratis mendapat kredit harian (saat ini sekitar 50/hari, bisa berubah). Total video ini butuh ±${(v?v.n:1)*10} kredit dengan Veo 3.1 Lite.</div>`;
+  openModal('🎬 Langkah di Google Flow', body, [
+    {l:'📋 Salin Lagi',cls:'btn-copy',fn:async()=>toast(await copyText(text)?'📋 Prompt disalin':'Gagal menyalin.')},
+    {l:'↗ Buka Google Flow',cls:'btn-flow',fn:()=>openTab(CONFIG.urls.flow)||window.open(CONFIG.urls.flow,'_blank')}
+  ], false);
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+let lastFocus=null;
+function openModal(title, html, buttons=[]){
+  lastFocus=document.activeElement;
+  $('#modal-title').textContent=title; $('#modal-body').innerHTML=html;
+  const foot=$('#modal-foot'); foot.innerHTML='';
+  buttons.forEach(b=>{ const el=document.createElement('button'); el.type='button'; el.className='btn '+(b.cls||'btn-outline'); el.innerHTML=b.l; el.addEventListener('click',b.fn); foot.appendChild(el); });
+  foot.hidden=!buttons.length;
+  const ov=$('#modal'); ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+  setTimeout(()=>$('#modal-close').focus(),50);
+}
+function closeModal(){ const ov=$('#modal'); ov.classList.remove('open'); ov.setAttribute('aria-hidden','true'); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+
+function openGuide(tab=S.tab){
+  const g=GUIDES[tab];
+  const tabsNav = Object.entries(GUIDES).map(([k,v])=>`<button type="button" class="chip" aria-pressed="${k===tab}" data-guide="${k}">${v.title.split(' ')[0]} ${{konten:'Konten',foto:'Foto',video:'Video'}[k]}</button>`).join('');
+  const html = `
+    <div class="g-tabs" role="group" aria-label="Pilih panduan">${tabsNav}</div>
+    <h3 style="font-size:.95rem;font-weight:800;margin-bottom:.8rem">${g.title}</h3>
+    ${g.steps.map((s,i)=>`<div class="g-step"><div class="g-num">${i+1}</div><div><div class="g-title">${s[0]}</div><div class="g-desc">${s[1]}</div></div></div>`).join('')}
+    <div class="g-tip green">🔒 <strong>Jujur soal cara kerja:</strong> PostMudah menyusun prompt di perangkatmu. Proses AI terjadi di ChatGPT, Gemini, Dreamina, atau Google Flow memakai akunmu sendiri. Foto <strong>tidak dikirim otomatis</strong>, jadi kamu perlu melampirkannya sendiri di sana.</div>
+    <div class="g-tip">📱 <strong>Simpan ke layar utama HP:</strong> di Chrome Android ketuk menu titik tiga (⋮) → <em>"Tambahkan ke layar utama"</em>. Di iPhone Safari ketuk ikon bagikan (□↑) → <em>"Tambahkan ke Layar Utama"</em>.</div>
+    <div class="g-tip">♿ <strong>Aksesibilitas:</strong> 🔡 <strong>Teks Besar</strong> dan 🌓 <strong>Kontras Tinggi</strong> di bagian atas membuat layar lebih mudah dibaca. Tekan <strong>Esc</strong> untuk menutup jendela ini.</div>
+    <details class="more"><summary>🔧 Untuk developer: rencana integrasi API</summary><div>
+      <p class="g-desc">Versi ini 100% frontend (HTML, CSS, JavaScript vanilla) tanpa API key. Untuk edit foto/video langsung di dalam aplikasi:</p>
+      <div class="dev-code">Browser (PostMudah)
+  └─ POST /api/images/edit  { image, prompt, ratio }
+       └─ Backend milikmu (Node/Python, server/serverless)
+            • API key disimpan di environment server, BUKAN di HTML/JS
+            • login pengguna, batas kuota, validasi file, rate limit
+            └─ API resmi image editing / video (mis. OpenAI Images API,
+               Gemini API / Vertex AI untuk Veo)
+  └─ GET /api/jobs/:id  → status & URL hasil (video butuh polling)</div>
+      <p class="g-desc" style="margin-top:.5rem">Di kode, ubah <code>CONFIG.backendUrl</code> lalu tambahkan provider baru. Sampai backend siap, tombol tetap memakai mode "buka platform + salin prompt" yang berfungsi sekarang.</p>
+    </div></details>`;
+  openModal('📖 Panduan PostMudah Studio', html, [
+    {l:'Mengerti 👍',cls:'btn-outline',fn:closeModal}
+  ]);
+}
+
+/* =========================================================
+   TABS
+   ========================================================= */
+function showTab(tab, focus=false){
+  if(!GUIDES[tab]) tab='konten';
+  S.tab=tab; save();
+  $$('.tab').forEach(t=>{ const on=t.dataset.tab===tab; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; if(on&&focus) t.focus(); });
+  $$('.panel').forEach(p=>p.hidden = p.id!=='panel-'+tab);
+  // replaceState bisa diblokir di preview/iframe sandbox (mis. about:srcdoc) → abaikan saja
+  try{ if(location.protocol!=='about:' && location.hash!=='#'+tab) history.replaceState(null,'','#'+tab); }catch(e){}
+  if(tab==='video') renderVideo();
+}
+
+/* =========================================================
+   EVENT WIRING
+   ========================================================= */
+function onChange(path){
+  const tab=path.split('.')[0];
+  if(path==='foto.platform'){ S.foto.rasio=IMG_PLATFORMS[S.foto.platform].r; hydrate($('#chips-rasio').parentElement); }
+  if(path==='foto.need'){ renderNeedSubopts(); }
+  if(path==='foto.fashion.mode'){ const w=$('#fa-model-wrap'); if(w) w.hidden = S.foto.fashion.mode!=='model'; }
+  if(tab==='konten') renderKonten();
+  if(tab==='foto'){ renderFoto(); }
+  if(tab==='video') renderVideo();
+  if(tab==='visual') renderVisual();
+  save();
+}
+
+function wire(){
+  // input/select/checkbox ber-data-bind
+  const handler = e => {
+    const el=e.target; if(!el.dataset || !el.dataset.bind || el.matches('.opt-grid,.chips')) return;
+    const val = el.type==='checkbox' ? el.checked : el.value;
+    setPath(S, el.dataset.bind, val);
+    onChange(el.dataset.bind);
+  };
+  document.addEventListener('input', handler);
+  document.addEventListener('change', e=>{ if(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.type==='color') handler(e); });
+
+  document.addEventListener('click', e=>{
+    // grup pilihan (opt-grid / chips)
+    const vb=e.target.closest('[data-value]'); const group=vb && vb.closest('.opt-grid[data-bind],.chips[data-bind]');
+    if(vb && group){
+      setPath(S, group.dataset.bind, vb.dataset.value);
+      $$('[data-value]',group).forEach(b=>b.setAttribute('aria-pressed', b===vb));
+      onChange(group.dataset.bind); return;
+    }
+    const t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.copy){ const v=$('#'+t.dataset.copy).value; copyText(v).then(ok=>{ toast(ok?'📋 Prompt disalin! Tempel di AI mana saja.':'Gagal menyalin. Pilih teks lalu tekan Ctrl+C.'); }); return; }
+    if(t.dataset.send){ const v=$('#'+t.dataset.src).value; t.dataset.send==='gemini'?sendGemini(v):sendChatGPT(v); return; }
+    if(t.dataset.rebuild){ const k=t.dataset.rebuild; dirty[k]=false; $('#dirty-'+k).hidden=true; ({konten:renderKonten,foto:renderFoto,video:renderVideo,visual:renderVisual})[k](); toast('🔄 Prompt disusun ulang dari input terbaru'); return; }
+    if(t.dataset.quick!==undefined){ gasQuick(+t.dataset.quick); return; }
+    if(t.dataset.swatch){ S.foto.warna=t.dataset.swatch; S.foto.warnaAuto=false; hydrate($('#panel-foto')); onChange('foto.warna'); toast('🎨 Warna diambil dari foto'); return; }
+    if(t.dataset.sceneCopy!==undefined){ const sc=lastVideo.scenes[+t.dataset.sceneCopy]; copyText(sc.prompt).then(ok=>toast(ok?`📋 Prompt adegan ${sc.n} disalin`:'Gagal menyalin.')); return; }
+    if(t.dataset.sceneFlow!==undefined){ const sc=lastVideo.scenes[+t.dataset.sceneFlow]; flowHandoff(sc.prompt, sc.n); return; }
+    if(t.dataset.libUse){ libUse(t.dataset.libUse); return; }
+    if(t.dataset.libEdit){ libEdit(t.dataset.libEdit); return; }
+    if(t.dataset.libCopy){ const it=LIB.find(x=>x.id===t.dataset.libCopy); copyText(fillLib(libText(it))).then(ok=>toast(ok?'📋 Prompt disalin':'Gagal menyalin.')); return; }
+    if(t.dataset.guide){ openGuide(t.dataset.guide); return; }
+  });
+
+  // prompt manual edit → dirty
+  [['prompt-konten','konten'],['prompt-foto','foto'],['prompt-video','video'],['prompt-visual','visual']].forEach(([id,k])=>{
+    $('#'+id).addEventListener('input',()=>{ dirty[k]=true; updateCount(id); });
+  });
+
+  // tabs
+  $$('.tab').forEach(t=>t.addEventListener('click',()=>{ showTab(t.dataset.tab); window.scrollTo({top:0,behavior:'smooth'}); }));
+  $('.tabs').addEventListener('keydown',e=>{
+    const order=['konten','foto','video']; const i=order.indexOf(S.tab);
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); showTab(order[(i+(e.key==='ArrowRight'?1:2))%3], true); }
+    if(e.key==='Home'){ e.preventDefault(); showTab('konten',true); } if(e.key==='End'){ e.preventDefault(); showTab('video',true); }
+  });
+  window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h && h!==S.tab && GUIDES[h]) showTab(h); });
+
+  // image studio buttons
+  $('#btn-edit-gpt').addEventListener('click',()=>photoHandoff(promptFoto(S.foto, IMG.foto && IMG.foto.analysis),'chatgpt', IMG.foto));
+  $('#btn-dreamina').addEventListener('click',()=>dreaminaHandoff($('#prompt-foto').value));
+  $('#btn-visual-gpt').addEventListener('click',()=>sendChatGPT($('#prompt-visual').value));
+  $('#btn-visual-gemini').addEventListener('click',()=>geminiImageHandoff($('#prompt-visual').value));
+
+  // video buttons
+  $('#btn-open-flow').addEventListener('click',()=>{ const sc=lastVideo.scenes[0]; flowHandoff(sc.prompt, 1); });
+  $('#btn-copy-allprompts').addEventListener('click',()=>{ const all=lastVideo.scenes.map(x=>x.prompt).join('\n\n'); copyText(all).then(ok=>toast(ok?`📋 ${lastVideo.n} prompt adegan disalin`:'Gagal menyalin.')); });
+  $('#btn-video-gpt').addEventListener('click',()=>{
+    const txt = `Saya UMKM yang sedang membuat video promosi dengan Google Flow. Berikut storyboard yang sudah saya susun:\n\n${$('#prompt-video').value}\n\nTolong: (1) kritisi alurnya agar lebih menarik untuk ${S.video.audiens||'target penonton saya'} di ${S.video.platform}, (2) perbaiki prompt tiap adegan agar hasil Veo lebih konsisten, (3) buatkan caption dan 5 hashtag untuk postingannya.`;
+    sendChatGPT(txt);
+  });
+  $('#btn-use-foto').addEventListener('click',()=>{ if(IMG.foto){ upVideo.setFile(IMG.foto.file); } });
+
+  // library search
+
+  // a11y bar
+  $('#btn-font').addEventListener('click',()=>{ S.prefs.font=!S.prefs.font; applyPrefs(); save(); toast(S.prefs.font?'🔡 Teks diperbesar':'🔡 Teks kembali normal'); });
+  $('#btn-contrast').addEventListener('click',()=>{ S.prefs.contrast=!S.prefs.contrast; applyPrefs(); save(); toast(S.prefs.contrast?'🌓 Kontras tinggi aktif':'🌓 Tampilan normal'); });
+  $('#btn-guide').addEventListener('click',()=>openGuide());
+
+  // modal
+  $('#modal-close').addEventListener('click',closeModal);
+  $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ if($('#modal').classList.contains('open')) closeModal(); }
+    if(e.key==='Tab' && $('#modal').classList.contains('open')){
+      const f=$$('#modal button,#modal input,#modal textarea,#modal select,#modal summary,#modal [tabindex="0"]').filter(x=>!x.disabled && x.offsetParent!==null);
+      if(!f.length) return; const first=f[0], last=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // paste gambar (Ctrl+V) di menu Foto/Video
+  document.addEventListener('paste',e=>{
+    if(!(S.tab==='foto'||S.tab==='video')) return;
+    if(e.target.closest('input,textarea')) return;
+    const item=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));
+    if(item){ const f=item.getAsFile(); const named=new File([f], `tempel-${Date.now()}.${(f.type.split('/')[1]||'png').replace('jpeg','jpg')}`, {type:f.type}); (S.tab==='foto'?upFoto:upVideo).setFile(named); }
+  });
+}
+
+function gasQuick(i){
+  const q=QUICK[i];
+  Object.assign(S.konten,{fitur:q.fitur,platform:q.plat,tujuan:q.tujuan});
+  dirty.konten=false; $('#dirty-konten').hidden=true;
+  hydrate($('#panel-konten')); renderKonten(); save();
+  toast(`⚡ Prompt "${q.l}" siap!`);
+  const card=$('#card-prompt-konten'); if(window.matchMedia('(max-width:960px)').matches) card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function libUse(id){
+  const it=LIB.find(x=>x.id===id); const text=fillLib(libText(it));
+  const remaining=placeholders(text);
+  if(remaining.length){ toast(`✏️ Isi dulu: ${remaining.map(r=>'['+r+']').join(', ')}`,4000); libEdit(id); return; }
+  if(it.target==='image') photoHandoff(text,'chatgpt', IMG.foto);
+  else if(it.target==='video'){ flowHandoff(text, null); }
+  else sendChatGPT(text);
+}
+function libEdit(id){
+  const it=LIB.find(x=>x.id===id);
+  const tpl=libText(it); const ph=placeholders(tpl);
+  const html = `
+    ${ph.length?`<div class="subopts-title">Isi bagian yang kosong (tersimpan untuk prompt lain juga)</div><div class="ph-fields">${ph.map(p=>`<div class="field"><label class="label" for="ph-${esc(p)}">[${esc(p)}]</label><input class="input" data-ph="${esc(p)}" id="ph-${esc(p)}" value="${esc(phValue(p))}" placeholder="Ketik ${esc(p.toLowerCase())}"/></div>`).join('')}</div>`:'<p class="hint" style="margin-bottom:.8rem">Prompt ini tidak punya bagian yang perlu diisi.</p>'}
+    <div class="field" style="margin-bottom:.8rem"><label class="label" for="lib-tpl">Template prompt <small>(bisa diedit bebas)</small></label><textarea class="prompt-box" id="lib-tpl" style="min-height:170px">${esc(tpl)}</textarea></div>
+    <div class="label" style="margin-bottom:.35rem">Hasil akhir</div><div class="lib-result" id="lib-result" aria-live="polite"></div>`;
+  const wrapHTML = `<div id="lib-edit-wrap">${html}</div>`;
+  openModal(`✏️ ${it.title}`, wrapHTML, [
+    {l:'▶ Gunakan',cls:'btn-copy',fn:()=>{ commit(); closeModal(); libUse(id); }},
+    {l:'📋 Salin Hasil',cls:'btn-outline',fn:async()=>{ commit(); toast(await copyText(result())?'📋 Hasil disalin':'Gagal menyalin.'); }},
+    {l:'💾 Simpan',cls:'btn-outline',fn:()=>{ commit(); toast('💾 Tersimpan'); closeModal(); }},
+    {l:'↺ Kembalikan Asli',cls:'btn-outline',fn:()=>{ delete S.lib.custom[id]; save(); renderLibrary(); closeModal(); toast('↺ Template dikembalikan ke asli'); }}
+  ]);
+  const tplEl=$('#lib-tpl'), out=$('#lib-result');
+  const result=()=>tplEl.value.replace(phRegex,(all,name)=>{ const inp=$(`[data-ph="${CSS.escape(name)}"]`); const v=inp?inp.value.trim():phValue(name); return v||all; });
+  const refresh=()=>{ out.textContent=result(); };
+  function commit(){
+    $$('[data-ph]').forEach(inp=>{ const v=inp.value.trim(); if(v) S.lib.vals[inp.dataset.ph]=v; else delete S.lib.vals[inp.dataset.ph]; });
+    if(tplEl.value!==it.p) S.lib.custom[id]=tplEl.value; else delete S.lib.custom[id];
+    save(); renderLibrary();
+  }
+  $('#lib-edit-wrap').addEventListener('input', refresh);
+  refresh();
+}
+
+function applyPrefs(){
+  document.documentElement.classList.toggle('font-large', S.prefs.font);
+  requestAnimationFrame(()=>document.documentElement.style.setProperty('--bar-h', $('.a11y-bar').offsetHeight+'px'));
+  document.body.classList.toggle('high-contrast', S.prefs.contrast);
+  $('#btn-font').setAttribute('aria-pressed', S.prefs.font); $('#btn-font').textContent = S.prefs.font?'🔡 Teks Normal':'🔡 Teks Besar';
+  $('#btn-contrast').setAttribute('aria-pressed', S.prefs.contrast);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+let upFoto, upVideo;
+function init(){
+  buildStatic();
+  upFoto = createUploader($('#uploader-foto'),'foto',()=>{ renderFoto(); renderVideo(); });
+  upVideo = createUploader($('#uploader-video'),'video',()=>renderVideo());
+  renderNeedSubopts();
+  hydrate();
+  applyPrefs();
+  const setBar=()=>document.documentElement.style.setProperty('--bar-h', $('.a11y-bar').offsetHeight+'px');
+  setBar(); window.addEventListener('resize', debounce(setBar,150));
+  wire();
+  renderKonten(); renderFoto(); renderVideo();
+  const h=location.hash.slice(1);
+  showTab(GUIDES[h]?h:S.tab);
+}
+init();
+</script>
+</body>
+</html>
